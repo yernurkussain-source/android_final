@@ -72,13 +72,11 @@ class FreeOrdersScreen extends StatelessWidget {
               StatGrid(
                 children: [
                   StatTile(
-                    icon: Icons.card_giftcard,
                     value: '${stats.freeOrders}',
                     label: 'Free orders delivered',
                     color: AppTheme.freeGreen,
                   ),
                   StatTile(
-                    icon: Icons.savings_outlined,
                     value: formatPrice(stats.freeAmount),
                     label: 'Customers saved',
                     color: AppTheme.freeGreen,

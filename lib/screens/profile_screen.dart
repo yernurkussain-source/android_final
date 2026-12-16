@@ -84,23 +84,19 @@ class _StatsGrid extends StatelessWidget {
   Widget build(BuildContext context) => StatGrid(
     children: [
       StatTile(
-        icon: Icons.check_circle_outline,
         value: '${stats.delivered}',
         label: 'Delivered',
       ),
       StatTile(
-        icon: Icons.payments_outlined,
         value: formatPrice(stats.cashCollected),
         label: 'Cash collected',
       ),
       StatTile(
-        icon: Icons.card_giftcard,
         value: '${stats.freeOrders}',
         label: 'Free orders',
         color: AppTheme.freeGreen,
       ),
       StatTile(
-        icon: Icons.timer_outlined,
         value: '${stats.averageMinutes} min',
         label: 'Avg. delivery time',
       ),

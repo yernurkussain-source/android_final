@@ -3,13 +3,11 @@ import 'package:flutter/material.dart';
 class StatTile extends StatelessWidget {
   const StatTile({
     super.key,
-    required this.icon,
     required this.value,
     required this.label,
     this.color,
   });
 
-  final IconData icon;
   final String value;
   final String label;
   final Color? color;
@@ -24,8 +22,6 @@ class StatTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: color ?? theme.colorScheme.primary),
-            const SizedBox(height: 8),
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
@@ -33,6 +29,7 @@ class StatTile extends StatelessWidget {
                 value,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
+                  color: color,
                 ),
               ),
             ),

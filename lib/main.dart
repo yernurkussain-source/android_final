@@ -126,7 +126,7 @@ class _AppViewState extends State<_AppView> {
       ?..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text('🔔 New order from MoodCart: ${order.customer.name}'),
+          content: Text('New order from MoodCart: ${order.customer.name}'),
           duration: const Duration(seconds: 6),
           action: SnackBarAction(
             label: 'OPEN',

@@ -42,7 +42,7 @@ class FreeOrderBanner extends StatelessWidget {
                 child: Row(
                   children: [
                     Icon(
-                      isFree ? Icons.celebration : Icons.card_giftcard,
+                      Icons.card_giftcard,
                       color: Colors.white,
                       size: 32,
                     ),
