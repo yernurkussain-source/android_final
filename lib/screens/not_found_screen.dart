@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 
 import '../widgets/state_views.dart';
 
-/// Shown for a wrong deep link instead of crashing.
 class NotFoundScreen extends StatelessWidget {
   const NotFoundScreen({super.key});
 

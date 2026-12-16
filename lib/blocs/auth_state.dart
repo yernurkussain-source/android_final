@@ -7,7 +7,6 @@ sealed class AuthState extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Logged out.
 class AuthInitial extends AuthState {
   const AuthInitial();
 }

@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-/// Shows a photo from the device. Web or a deleted file -> placeholder.
 class ProofPhoto extends StatelessWidget {
   const ProofPhoto({super.key, required this.path, this.height = 220});
 

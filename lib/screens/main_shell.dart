@@ -6,7 +6,6 @@ import '../blocs/delivery_bloc.dart';
 import '../blocs/delivery_state.dart';
 import '../core/app_theme.dart';
 
-/// Bottom navigation: Orders / Active / Map / Free / Profile.
 class MainShell extends StatelessWidget {
   const MainShell({super.key, required this.navigationShell});
 
@@ -16,8 +15,6 @@ class MainShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: navigationShell,
-      // Badges update on every screen at once (BlocBuilder):
-      // accept an order on the detail screen -> "Active" badge grows.
       bottomNavigationBar: BlocBuilder<DeliveryBloc, DeliveryState>(
         buildWhen: (a, b) =>
             a.active.length != b.active.length ||
@@ -51,7 +48,6 @@ class MainShell extends StatelessWidget {
                 label: 'Map',
               ),
               NavigationDestination(
-                // Green dot when the next order is free.
                 icon: Badge(
                   isLabelVisible: s.isNextFree,
                   backgroundColor: AppTheme.freeGreen,

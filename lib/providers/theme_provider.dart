@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../services/storage_service.dart';
 
 class ThemeProvider extends ChangeNotifier {
-  /// The saved value is read synchronously because StorageService
-  /// was initialised before runApp() - no light/dark flash on start.
   ThemeProvider(this._storage) : _isDark = _storage.isDarkTheme;
 
   final StorageService _storage;

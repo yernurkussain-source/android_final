@@ -9,7 +9,6 @@ sealed class DeliveryEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Courier takes an order -> it gets the next number (#N).
 class AcceptOrder extends DeliveryEvent {
   const AcceptOrder(this.order);
 
@@ -19,7 +18,6 @@ class AcceptOrder extends DeliveryEvent {
   List<Object?> get props => [order.id];
 }
 
-/// Courier took the bag from the store.
 class PickUpOrder extends DeliveryEvent {
   const PickUpOrder(this.orderId);
 
@@ -29,7 +27,6 @@ class PickUpOrder extends DeliveryEvent {
   List<Object?> get props => [orderId];
 }
 
-/// Handed to the customer: photo + optional GPS.
 class CompleteDelivery extends DeliveryEvent {
   const CompleteDelivery(
     this.orderId, {

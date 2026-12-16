@@ -8,8 +8,6 @@ import '../widgets/order_card.dart';
 import '../widgets/stamp_card.dart';
 import '../widgets/stat_tile.dart';
 
-/// THE FEATURE in one place: every order whose number ends with 5
-/// (#5, #15, #25 ...) is free for the customer.
 class FreeOrdersScreen extends StatelessWidget {
   const FreeOrdersScreen({super.key});
 
@@ -27,7 +25,6 @@ class FreeOrdersScreen extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              // Big hero block: what is next.
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(

@@ -6,15 +6,10 @@ import '../services/storage_service.dart';
 import 'delivery_event.dart';
 import 'delivery_state.dart';
 
-/// The courier's work: Accept -> Pick up -> Deliver (photo + GPS).
-///
-/// UI --event--> DeliveryBloc --> new DeliveryState --> BlocBuilder (badges,
-///                    \--> StorageService (disk)        lists, map, stats)
 class DeliveryBloc extends Bloc<DeliveryEvent, DeliveryState> {
   DeliveryBloc(this._storage, {DateTime Function()? clock})
       : _now = clock ?? DateTime.now,
         super(DeliveryState(
-          // Read from disk: "kill app & restart" keeps every job.
           jobs: {for (final j in _storage.loadJobs()) j.order.id: j},
           orderCounter: _storage.orderCounter,
         )) {
@@ -27,13 +22,12 @@ class DeliveryBloc extends Bloc<DeliveryEvent, DeliveryState> {
   final DateTime Function() _now;
 
   void _onAccept(AcceptOrder event, Emitter<DeliveryState> emit) {
-    if (state.isTaken(event.order.id)) return; // tapped twice
+    if (state.isTaken(event.order.id)) return;
     final number = state.orderCounter + 1;
     final job = DeliveryJob(
       number: number,
       order: event.order,
       status: JobStatus.accepted,
-      // THE FEATURE: #5, #15, #25 ... cost the customer $0.
       isFree: FreeOrderRule.isFree(number),
       acceptedAt: _now(),
     );

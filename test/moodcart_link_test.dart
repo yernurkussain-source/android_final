@@ -7,7 +7,6 @@ import 'package:final_pro/services/storage_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Builds the link exactly like MoodCart does (services/courier_link.dart).
 String moodCartLink(Map<String, dynamic> json) =>
     'narxoz://delivery/import?d=${base64Url.encode(utf8.encode(jsonEncode(json)))}';
 
@@ -20,7 +19,7 @@ void main() {
     't': 119.8,
     'i': [
       ['Headphones', 59.9, 2, 'https://example.com/h.jpg'],
-      ['Notebook', 4, 1], // int price, no picture
+      ['Notebook', 4, 1],
     ],
   };
 

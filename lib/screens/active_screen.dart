@@ -7,7 +7,6 @@ import '../core/app_theme.dart';
 import '../widgets/order_card.dart';
 import '../widgets/state_views.dart';
 
-/// Orders the courier is delivering now + delivered history.
 class ActiveScreen extends StatelessWidget {
   const ActiveScreen({super.key});
 

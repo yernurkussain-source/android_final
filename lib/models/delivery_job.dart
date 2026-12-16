@@ -15,7 +15,6 @@ enum JobStatus {
   final IconData icon;
 }
 
-/// An order the courier took. Saved on disk, so it survives a restart.
 class DeliveryJob extends Equatable {
   const DeliveryJob({
     required this.number,
@@ -30,8 +29,6 @@ class DeliveryJob extends Equatable {
     this.longitude,
   });
 
-  /// Courier's sequence number: #1, #2, #3 ...
-  /// Numbers ending with 5 (#5, #15, #25 ...) are FREE for the customer.
   final int number;
   final DeliveryOrder order;
   final JobStatus status;
@@ -40,7 +37,6 @@ class DeliveryJob extends Equatable {
   final DateTime? pickedUpAt;
   final DateTime? deliveredAt;
 
-  // Proof of delivery
   final String? photoPath;
   final double? latitude;
   final double? longitude;
@@ -49,7 +45,6 @@ class DeliveryJob extends Equatable {
   bool get isActive => !isDelivered;
   bool get hasLocation => latitude != null && longitude != null;
 
-  /// Cash the courier must take from the customer.
   double get cashToCollect => isFree ? 0 : order.totalWithDelivery;
 
   Duration? get deliveryTime => deliveredAt?.difference(acceptedAt);

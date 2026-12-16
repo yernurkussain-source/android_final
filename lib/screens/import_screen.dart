@@ -8,12 +8,9 @@ import '../models/moodcart_link.dart';
 import '../providers/orders_feed_provider.dart';
 import '../widgets/state_views.dart';
 
-/// Opened by MoodCart's "Open MoodDrop" button:
-/// narxoz://delivery/import?d=...  ->  /import?d=...
 class ImportScreen extends StatefulWidget {
   const ImportScreen({super.key, required this.data});
 
-  /// The "d" query parameter.
   final String data;
 
   @override
@@ -30,8 +27,6 @@ class _ImportScreenState extends State<ImportScreen> {
     try {
       final order = MoodCartLink.parse(widget.data);
       _order = order;
-      // Add after the first frame: notifying listeners during build
-      // (the Orders list listens to the feed) is not allowed.
       final feed = context.read<OrdersFeedProvider>();
       WidgetsBinding.instance
           .addPostFrameCallback((_) => feed.importOrder(order));

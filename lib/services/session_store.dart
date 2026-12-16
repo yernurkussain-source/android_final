@@ -4,8 +4,6 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../blocs/auth_state.dart';
 
-/// "Remember me": the signed-in user is kept in encrypted storage
-/// (Keychain on iOS, KeyStore on Android), not in plain SharedPreferences.
 class SessionStore {
   const SessionStore([this._storage = const FlutterSecureStorage()]);
 
@@ -13,7 +11,6 @@ class SessionStore {
 
   final FlutterSecureStorage _storage;
 
-  /// Best effort: if storage fails, the user just logs in again next time.
   Future<void> save(AuthSuccess user) => _storage
       .write(
         key: _key,
@@ -21,8 +18,6 @@ class SessionStore {
       )
       .catchError((Object _) {});
 
-  /// Runs before runApp(): any failure must mean "logged out",
-  /// never a crash on cold start.
   Future<AuthSuccess?> read() async {
     try {
       final raw = await _storage.read(key: _key);

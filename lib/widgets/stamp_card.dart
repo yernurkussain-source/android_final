@@ -3,18 +3,14 @@ import 'package:flutter/material.dart';
 import '../core/app_theme.dart';
 import '../models/free_order_rule.dart';
 
-/// "Stamp card" with 10 cells for the current ten orders (e.g. #11 - #20).
-/// Done orders are stamped, the one ending with 5 is the gift.
 class StampCard extends StatelessWidget {
   const StampCard({super.key, required this.orderCounter});
 
-  /// How many orders were accepted.
   final int orderCounter;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    // First number of the current ten: 1, 11, 21 ...
     final start = (orderCounter ~/ FreeOrderRule.cycle) * FreeOrderRule.cycle + 1;
 
     return Card(
@@ -26,7 +22,6 @@ class StampCard extends StatelessWidget {
             Text('Orders #$start – #${start + 9}',
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 12),
-            // 5 cells per row, size adapts to the screen width.
             LayoutBuilder(
               builder: (context, constraints) {
                 const gap = 8.0;

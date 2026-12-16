@@ -28,7 +28,6 @@ import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Long names on purpose: they must be cut with "..." and never overflow.
 const _longName = 'Aleksandra-Margarita Konstantinopolskaya';
 
 Map<String, dynamic> _cart(int id) => {
@@ -41,7 +40,7 @@ Map<String, dynamic> _cart(int id) => {
           {
             'id': i,
             'title': 'Extra large family pack of organic product number $i',
-            'price': 99, // int on purpose
+            'price': 99,
             'quantity': 12,
             'discountedTotal': 1188.0,
             'thumbnail': 'https://example.com/$i.png',
@@ -57,7 +56,6 @@ Map<String, dynamic> _user(int id) => {
       'address': {'address': 'Very long street name 12345, building 7'},
     };
 
-/// Fake server: no internet in tests.
 final _api = ApiService(
   client: MockClient((request) async {
     final path = request.url.path;
@@ -71,7 +69,6 @@ final _api = ApiService(
   }),
 );
 
-/// MoodCart import link with long data.
 String _importLink() {
   final json = {
     'v': 1,
@@ -101,8 +98,6 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
 
-      // Real async work (fake HTTP, SharedPreferences) runs outside the
-      // test's fake clock, so it can never get stuck.
       SharedPreferences.setMockInitialValues({});
       late final StorageService storage;
       late final OrdersFeedProvider feed;
@@ -114,7 +109,6 @@ void main() {
       final orders = feed.allOrders;
       expect(orders, hasLength(6));
 
-      // 6 accepted orders: #5 is FREE, one delivered, the rest active.
       final deliveries = DeliveryBloc(storage);
       for (final o in orders) {
         deliveries.add(AcceptOrder(o));
@@ -141,7 +135,6 @@ void main() {
       };
 
       for (final screen in screens.entries) {
-        // Shown only if the test fails: tells which screen was open.
         printOnFailure('Screen: ${screen.key} on ${size.key}');
         await tester.pumpWidget(
           MultiProvider(

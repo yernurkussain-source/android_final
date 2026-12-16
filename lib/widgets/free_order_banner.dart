@@ -7,7 +7,6 @@ import '../blocs/delivery_state.dart';
 import '../core/app_theme.dart';
 import '../models/free_order_rule.dart';
 
-/// Compact banner on top of the Orders list. Tap -> the Free orders tab.
 class FreeOrderBanner extends StatelessWidget {
   const FreeOrderBanner({super.key});
 

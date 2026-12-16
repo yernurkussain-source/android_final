@@ -24,11 +24,8 @@ import 'services/user_repository.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Load saved data from disk BEFORE the first frame:
-  // theme, accepted orders and the order counter are ready immediately.
   final storage = await StorageService.init();
 
-  // sqflite works on Android, iOS and macOS. Elsewhere only the demo account.
   const sqlitePlatforms = {
     TargetPlatform.android,
     TargetPlatform.iOS,
@@ -36,12 +33,9 @@ Future<void> main() async {
   };
   final hasSqlite = !kIsWeb && sqlitePlatforms.contains(defaultTargetPlatform);
 
-  // Remembered login (encrypted): reopening the app skips the login screen.
   const session = SessionStore();
   final restoredUser = await session.read();
 
-  // Live orders from MoodCart. Never block or crash the start:
-  // without Firebase the QR code still works.
   var cloudOrders = false;
   try {
     await Firebase.initializeApp(
@@ -76,7 +70,6 @@ class MoodDropApp extends StatelessWidget {
   final AuthSuccess? restoredUser;
   final ApiService? api;
 
-  /// true = Firebase is ready: listen for live MoodCart orders.
   final bool cloudOrders;
 
   @override
@@ -112,7 +105,6 @@ class _AppView extends StatefulWidget {
 }
 
 class _AppViewState extends State<_AppView> {
-  // Created once, so a theme change does not reset navigation.
   late final GoRouter _router = createRouter(context.read<AuthCubit>());
   final _messenger = GlobalKey<ScaffoldMessengerState>();
   CloudOrdersListener? _cloud;
@@ -128,7 +120,6 @@ class _AppViewState extends State<_AppView> {
     }
   }
 
-  /// "🔔 New order from MoodCart" over any screen, with a shortcut to it.
   void _announce(DeliveryOrder order) {
     HapticFeedback.heavyImpact();
     _messenger.currentState

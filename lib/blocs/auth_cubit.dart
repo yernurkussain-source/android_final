@@ -4,11 +4,7 @@ import '../services/session_store.dart';
 import '../services/user_repository.dart';
 import 'auth_state.dart';
 
-/// Login / sign-up with loading, error and success states.
 class AuthCubit extends Cubit<AuthState> {
-  /// [users] is null on web/Windows, where SQLite is not available
-  /// (only the demo account works there).
-  /// [restored] is the user remembered from the last run (secure storage).
   AuthCubit({this._users, this._session, AuthSuccess? restored})
       : super(restored ?? const AuthInitial());
 
@@ -22,7 +18,6 @@ class AuthCubit extends Cubit<AuthState> {
   bool get canRegister => _users != null;
   bool get isLoggedIn => state is AuthSuccess;
 
-  /// "Remember me" in one place: every success is saved, logout forgets it.
   @override
   void onChange(Change<AuthState> change) {
     super.onChange(change);
@@ -78,8 +73,6 @@ class AuthCubit extends Cubit<AuthState> {
       _ => null,
     };
     if (problem != null) {
-      // Equatable ignores a state equal to the current one; reset first so
-      // the same error shows its SnackBar again.
       emit(const AuthInitial());
       return emit(AuthError(problem));
     }

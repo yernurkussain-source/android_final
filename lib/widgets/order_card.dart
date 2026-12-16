@@ -6,13 +6,11 @@ import '../models/delivery_job.dart';
 import '../models/delivery_order.dart';
 import 'network_image_box.dart';
 
-/// One order in a list. The picture is a Hero -> flies to the detail screen.
 class OrderCard extends StatelessWidget {
   const OrderCard({super.key, required this.order, this.job, this.trailing});
 
   final DeliveryOrder order;
 
-  /// Set when the courier already took this order.
   final DeliveryJob? job;
   final Widget? trailing;
 
@@ -76,7 +74,6 @@ class OrderCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               trailing ??
-                  // Big prices shrink instead of squeezing the text column.
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 80),
                     child: FittedBox(
@@ -117,8 +114,6 @@ class _StatusChip extends StatelessWidget {
         children: [
           Icon(job.status.icon, size: 14),
           const SizedBox(width: 4),
-          // Flexible + ellipsis: on a 320 px phone the label gets cut
-          // instead of overflowing.
           Flexible(
             child: Text(
               job.status.label,
@@ -133,7 +128,6 @@ class _StatusChip extends StatelessWidget {
   }
 }
 
-/// "MoodCart" label: the order came from the shop app.
 class _MoodCartChip extends StatelessWidget {
   const _MoodCartChip();
 
@@ -152,7 +146,6 @@ class _MoodCartChip extends StatelessWidget {
       );
 }
 
-/// Green "FREE" label.
 class FreeChip extends StatelessWidget {
   const FreeChip({super.key});
 

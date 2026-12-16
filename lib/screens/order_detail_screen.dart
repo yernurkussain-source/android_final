@@ -16,7 +16,6 @@ import '../widgets/network_image_box.dart';
 import '../widgets/proof_photo.dart';
 import '../widgets/state_views.dart';
 
-/// Opened from a list, the map, or a deep link: narxoz://delivery/order/{id}
 class OrderDetailScreen extends StatefulWidget {
   const OrderDetailScreen({super.key, required this.orderId});
 
@@ -36,7 +35,6 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
   }
 
   void _load() {
-    // An accepted job is on disk -> works offline too.
     final job = context.read<DeliveryBloc>().state.jobFor(widget.orderId);
     _future = job != null
         ? Future.value(job.order)
@@ -192,7 +190,6 @@ class _Details extends StatelessWidget {
   }
 }
 
-/// Explains the free-order rule right where the courier decides.
 class _FreeNotice extends StatelessWidget {
   const _FreeNotice({required this.job, required this.state});
 
@@ -228,7 +225,6 @@ class _FreeNotice extends StatelessWidget {
   }
 }
 
-/// Main button changes with the status: Accept -> Picked up -> Deliver.
 class _ActionBar extends StatelessWidget {
   const _ActionBar({required this.order, required this.job});
 
@@ -278,8 +274,6 @@ class _ActionBar extends StatelessWidget {
   }
 }
 
-/// Swipeable product photos (PageView) with dots.
-/// The first one is a Hero, so it flies in from the order card.
 class _PhotoCarousel extends StatefulWidget {
   const _PhotoCarousel({required this.order});
 

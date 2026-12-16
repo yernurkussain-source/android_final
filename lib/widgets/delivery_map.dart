@@ -4,7 +4,6 @@ import 'package:latlong2/latlong.dart';
 
 import '../core/app_theme.dart';
 
-/// A point on the map.
 class MapPin {
   const MapPin({
     required this.point,
@@ -21,7 +20,6 @@ class MapPin {
   final VoidCallback? onTap;
 }
 
-/// OpenStreetMap with pins, optional courier position and a direction line.
 class DeliveryMap extends StatelessWidget {
   const DeliveryMap({
     super.key,
@@ -35,16 +33,12 @@ class DeliveryMap extends StatelessWidget {
 
   static const almaty = LatLng(43.2389, 76.8897);
 
-  /// Widget tests have no internet: they switch the map tiles off.
   static bool showTiles = true;
 
   final List<MapPin> pins;
 
-  /// Courier's GPS position (blue dot).
   final LatLng? courier;
 
-  /// Straight direction line from the courier to this point.
-  /// (Not a road route: real routing needs a paid API.)
   final LatLng? lineTo;
   final MapController? controller;
   final bool interactive;
@@ -106,7 +100,6 @@ class DeliveryMap extends StatelessWidget {
               ),
             ),
         ]),
-        // OpenStreetMap requires a visible attribution.
         const Align(
           alignment: Alignment.bottomRight,
           child: Padding(

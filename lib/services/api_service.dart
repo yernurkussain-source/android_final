@@ -15,8 +15,6 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-/// REST client for https://dummyjson.com (real cloud API).
-/// Orders = /carts, customers = /users.
 class ApiService {
   ApiService({http.Client? client}) : _client = client ?? http.Client();
 
@@ -26,8 +24,6 @@ class ApiService {
   static const Duration _timeout = Duration(seconds: 10);
   static const String _userFields = 'firstName,lastName,phone,address';
 
-  /// Orders waiting for a courier.
-  /// The two requests run in parallel (Future.wait).
   Future<List<DeliveryOrder>> fetchOrders() async {
     final results = await Future.wait([
       _get('/carts?limit=30'),
@@ -49,8 +45,6 @@ class ApiService {
     ];
   }
 
-  /// One order, used by deep links on a cold start:
-  /// narxoz://delivery/order/12
   Future<DeliveryOrder> fetchOrder(int id) async {
     final cart = await _get('/carts/$id');
     final userId = (cart['userId'] as num).toInt();

@@ -16,8 +16,6 @@ class EmailTakenException implements Exception {
   const EmailTakenException();
 }
 
-/// Accounts in a local SQLite database.
-/// Passwords are never stored: only a random salt + PBKDF2-SHA256 hash.
 class UserRepository {
   UserRepository({this._factory, this._path});
 
@@ -74,7 +72,6 @@ class UserRepository {
 
   Future<RegisteredUser?> authenticate(String email, String password) async {
     final db = await _database;
-    // Parameterised query: no SQL injection.
     final rows = await db.query(
       'users',
       where: 'email = ?',
@@ -99,7 +96,6 @@ class UserRepository {
     return base64Encode(List.generate(16, (_) => random.nextInt(256)));
   }
 
-  /// PBKDF2-HMAC-SHA256.
   static String _hash(String password, String salt) {
     final hmac = Hmac(sha256, utf8.encode(password));
     var block = hmac.convert([...base64Decode(salt), 0, 0, 0, 1]).bytes;
@@ -113,7 +109,6 @@ class UserRepository {
     return base64Encode(result);
   }
 
-  /// Constant-time compare.
   static bool _sameHash(String a, String b) {
     if (a.length != b.length) return false;
     var diff = 0;

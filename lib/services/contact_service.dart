@@ -1,6 +1,5 @@
 import 'package:url_launcher/url_launcher.dart';
 
-/// Opens the phone app, SMS app or a navigation app.
 class ContactService {
   const ContactService();
 
@@ -15,7 +14,6 @@ class ContactService {
         ),
       );
 
-  /// Google Maps directions (opens the app if installed, otherwise browser).
   Future<bool> navigate(double lat, double lng) => _open(
         Uri.https('www.google.com', '/maps/dir/', {
           'api': '1',
@@ -30,7 +28,7 @@ class ContactService {
     try {
       return await launchUrl(uri, mode: LaunchMode.externalApplication);
     } catch (_) {
-      return false; // no app for this link (e.g. SMS on a tablet)
+      return false;
     }
   }
 }

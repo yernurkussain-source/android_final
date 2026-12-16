@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Network image with a loading spinner and a fallback icon.
 class NetworkImageBox extends StatelessWidget {
   const NetworkImageBox({super.key, required this.url, this.fit = BoxFit.cover});
 

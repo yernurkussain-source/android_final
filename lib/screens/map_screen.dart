@@ -12,8 +12,6 @@ import '../providers/orders_feed_provider.dart';
 import '../services/delivery_proof_service.dart';
 import '../widgets/delivery_map.dart';
 
-/// All orders on a map: orange = mine (in progress), grey = new.
-/// "Locate me" shows the courier and a line to the nearest active order.
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key, this.gps = const DeliveryProofService()});
 
@@ -54,7 +52,6 @@ class _MapScreenState extends State<MapScreen> {
     final fresh =
         feed.allOrders.where((o) => !deliveries.isTaken(o.id)).toList();
 
-    // Nearest active order -> direction line.
     LatLng? target;
     final me = _me;
     if (me != null && active.isNotEmpty) {

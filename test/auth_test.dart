@@ -4,11 +4,9 @@ import 'package:final_pro/services/user_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-/// A fresh SQLite database in memory (runs on the PC, no emulator needed).
 UserRepository memoryRepo() =>
     UserRepository(factory: databaseFactoryFfi, path: inMemoryDatabasePath);
 
-/// Collects every state the cubit emits while [action] runs.
 Future<List<AuthState>> statesOf(
   AuthCubit cubit,
   Future<void> Function() action,
@@ -72,7 +70,7 @@ void main() {
       final cubit = AuthCubit(users: memoryRepo());
 
       await cubit.register('Dana', 'dana@mail.kz', '123', '123');
-      expect(cubit.state, isA<AuthError>()); // too short
+      expect(cubit.state, isA<AuthError>());
 
       await cubit.register('Dana', 'dana@mail.kz', 'secret1', 'secret1');
       expect(cubit.state, const AuthSuccess('Dana', 'dana@mail.kz'));

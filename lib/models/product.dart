@@ -1,4 +1,3 @@
-/// One product line inside a delivery order (from dummyjson /carts).
 class Product {
   const Product({
     required this.id,
@@ -16,8 +15,6 @@ class Product {
   final double total;
   final String thumbnail;
 
-  /// Type-safe parsing: the API can send 5 (int) or 5.99 (double),
-  /// so numbers are read as `num` and converted.
   factory Product.fromJson(Map<String, dynamic> json) {
     final price = (json['price'] as num).toDouble();
     final quantity = (json['quantity'] as num?)?.toInt() ?? 1;
@@ -26,7 +23,6 @@ class Product {
       title: json['title'] as String? ?? 'Item',
       price: price,
       quantity: quantity,
-      // discountedTotal = what the customer pays for this line
       total: (json['discountedTotal'] as num?)?.toDouble() ??
           (json['total'] as num?)?.toDouble() ??
           price * quantity,

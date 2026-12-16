@@ -6,9 +6,6 @@ import '../services/storage_service.dart';
 
 enum LoadState { loading, success, error }
 
-/// Orders from the API that wait for a courier.
-/// Loading -> Success / Error. If the network fails but we have a saved copy,
-/// the saved orders are shown with an "offline" note.
 class OrdersFeedProvider extends ChangeNotifier {
   OrdersFeedProvider(this._api, this._storage)
       : _imported = _storage.loadImportedOrders();
@@ -19,7 +16,6 @@ class OrdersFeedProvider extends ChangeNotifier {
   LoadState _state = LoadState.loading;
   List<DeliveryOrder> _orders = [];
 
-  /// Orders received from MoodCart (newest first), saved on disk.
   final List<DeliveryOrder> _imported;
   String _errorMessage = '';
   String _query = '';
@@ -29,14 +25,11 @@ class OrdersFeedProvider extends ChangeNotifier {
   String get errorMessage => _errorMessage;
   String get query => _query;
 
-  /// true = showing the copy saved on disk.
   bool get isOffline => _isOffline;
   DateTime? get savedAt => _storage.cachedOrdersTime;
 
-  /// MoodCart orders first, then the API ones.
   List<DeliveryOrder> get allOrders => List.unmodifiable([..._imported, ..._orders]);
 
-  /// Filtered by the search query (customer, address or order id).
   List<DeliveryOrder> get orders {
     if (_query.isEmpty) return allOrders;
     final q = _query.toLowerCase();
@@ -48,8 +41,6 @@ class OrdersFeedProvider extends ChangeNotifier {
         .toList();
   }
 
-  /// [silent] = pull-to-refresh: keep the old list on screen.
-  /// Returns false if the request failed.
   Future<bool> fetchOrders({bool silent = false}) async {
     if (!silent || _orders.isEmpty) {
       _state = LoadState.loading;
@@ -65,8 +56,6 @@ class OrdersFeedProvider extends ChangeNotifier {
     } catch (e) {
       _errorMessage = e is ApiException ? e.message : 'Something went wrong';
       if (_orders.isEmpty) _orders = _storage.loadCachedOrders();
-      // Something to show (saved API orders or MoodCart orders) -> list with
-      // an "offline" note; nothing at all -> error screen with Retry.
       _isOffline = allOrders.isNotEmpty;
       _state = allOrders.isEmpty ? LoadState.error : LoadState.success;
       notifyListeners();
@@ -81,7 +70,6 @@ class OrdersFeedProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Adds an order scanned from MoodCart. Returns false if it already exists.
   bool importOrder(DeliveryOrder order) {
     if (_imported.any((o) => o.id == order.id)) return false;
     _imported.insert(0, order);
@@ -90,8 +78,6 @@ class OrdersFeedProvider extends ChangeNotifier {
     return true;
   }
 
-  /// Live order from Firestore: adds a new one (returns true) or replaces
-  /// the saved copy when MoodCart sent it again (address changed).
   bool upsertOrder(DeliveryOrder order) {
     final index = _imported.indexWhere((o) => o.id == order.id);
     if (index == -1) return importOrder(order);
@@ -101,7 +87,6 @@ class OrdersFeedProvider extends ChangeNotifier {
     return false;
   }
 
-  /// Detail screen / deep link on a cold start.
   Future<DeliveryOrder> getOrder(int id) async {
     for (final o in allOrders) {
       if (o.id == id) return o;

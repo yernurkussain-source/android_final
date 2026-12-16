@@ -3,7 +3,6 @@ import 'package:final_pro/models/delivery_job.dart';
 import 'package:final_pro/models/delivery_order.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Shapes copied from https://dummyjson.com/carts and /users.
 final cartJson = <String, dynamic>{
   'id': 12,
   'userId': 33,
@@ -13,7 +12,7 @@ final cartJson = <String, dynamic>{
     {
       'id': 1,
       'title': 'Apple',
-      'price': 2, // int on purpose
+      'price': 2,
       'quantity': 3,
       'total': 6,
       'discountedTotal': 5.5,
@@ -76,7 +75,7 @@ void main() {
 
     final copy = DeliveryJob.fromJson(job.toJson());
     expect(copy, job);
-    expect(copy.cashToCollect, 0); // free order
+    expect(copy.cashToCollect, 0);
     expect(copy.deliveryTime, const Duration(minutes: 25));
     expect(copy.order.customer.phone, '+7 701 123 45 67');
   });

@@ -7,27 +7,21 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-/// A problem the courier can understand and fix.
 class ProofException implements Exception {
   const ProofException(this.message, {this.openSettings = false});
 
   final String message;
 
-  /// true -> permission is blocked forever, only Settings can fix it.
   final bool openSettings;
 
   @override
   String toString() => message;
 }
 
-/// Camera / gallery + GPS for the courier's proof of delivery.
 class DeliveryProofService {
   const DeliveryProofService();
 
-  /// Returns the picked photo path, or null if the courier cancelled.
   Future<String?> pickPhoto(ImageSource source) async {
-    // Android: CAMERA is declared in the manifest, so it must be granted
-    // before the camera opens. iOS asks by itself (NSCameraUsageDescription).
     final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
     if (source == ImageSource.camera && android) {
       final status = await Permission.camera.request();
@@ -45,8 +39,8 @@ class DeliveryProofService {
     try {
       final file = await ImagePicker().pickImage(
         source: source,
-        imageQuality: 80, // JPEG compression
-        maxWidth: 1080, // smaller file on disk
+        imageQuality: 80,
+        maxWidth: 1080,
       );
       return file?.path;
     } on Exception {
@@ -54,7 +48,6 @@ class DeliveryProofService {
     }
   }
 
-  /// Current position. Throws [ProofException] with a clear message.
   Future<Position> currentPosition() async {
     if (!await Geolocator.isLocationServiceEnabled()) {
       throw const ProofException('Turn on GPS (location services).');
@@ -84,8 +77,6 @@ class DeliveryProofService {
     }
   }
 
-  /// image_picker returns a temporary file. Copy it to the app folder,
-  /// so the photo is still there after a restart.
   Future<String> savePermanently(String tempPath, int orderNumber) async {
     if (kIsWeb) return tempPath;
     final dir = await getApplicationDocumentsDirectory();

@@ -14,7 +14,6 @@ import '../services/delivery_proof_service.dart';
 import '../widgets/proof_photo.dart';
 import '../widgets/state_views.dart';
 
-/// Courier takes a photo of the handed-over order; GPS is added automatically.
 class DeliveryProofScreen extends StatefulWidget {
   const DeliveryProofScreen({
     super.key,
@@ -22,7 +21,6 @@ class DeliveryProofScreen extends StatefulWidget {
     this.service = const DeliveryProofService(),
   });
 
-  /// API order id.
   final int orderId;
   final DeliveryProofService service;
 
@@ -51,9 +49,9 @@ class _DeliveryProofScreenState extends State<DeliveryProofScreen> {
   Future<void> _pickPhoto(ImageSource source) async {
     try {
       final path = await widget.service.pickPhoto(source);
-      if (path == null || !mounted) return; // cancelled
+      if (path == null || !mounted) return;
       setState(() => _photoPath = path);
-      unawaited(_locate()); // geotag right after the photo
+      unawaited(_locate());
     } on ProofException catch (e) {
       if (mounted) _toast(e.message, settings: e.openSettings);
     }

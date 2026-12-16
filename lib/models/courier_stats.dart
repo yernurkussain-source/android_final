@@ -1,6 +1,5 @@
 import 'delivery_job.dart';
 
-/// Daily numbers for the courier (Profile screen).
 class CourierStats {
   const CourierStats({
     required this.delivered,
@@ -14,10 +13,8 @@ class CourierStats {
   final double cashCollected;
   final int freeOrders;
 
-  /// How much the free orders would have cost the customers.
   final double freeAmount;
 
-  /// Accepted -> delivered, in minutes. 0 if nothing delivered.
   final int averageMinutes;
 
   static CourierStats from(Iterable<DeliveryJob> jobs) {
@@ -35,7 +32,6 @@ class CourierStats {
     );
   }
 
-  /// Only jobs delivered on the same calendar day as [day].
   static CourierStats forDay(Iterable<DeliveryJob> jobs, DateTime day) =>
       from(jobs.where((j) {
         final d = j.deliveredAt;

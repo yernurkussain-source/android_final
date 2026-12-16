@@ -6,8 +6,6 @@ import 'package:provider/provider.dart';
 import '../models/moodcart_link.dart';
 import '../providers/orders_feed_provider.dart';
 
-/// Scan the QR code that MoodCart shows after checkout.
-/// No camera (emulator)? Paste the link instead.
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key});
 
@@ -86,7 +84,6 @@ class _ScanScreenState extends State<ScanScreen> {
                         ),
                       ),
                     ),
-                    // Frame in the middle.
                     Center(
                       child: Container(
                         width: 220,

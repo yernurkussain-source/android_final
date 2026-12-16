@@ -1,4 +1,3 @@
-/// The person who receives the order (from dummyjson /users).
 class Customer {
   const Customer({
     required this.id,
@@ -16,20 +15,15 @@ class Customer {
   final double latitude;
   final double longitude;
 
-  /// Almaty city centre.
   static const double _baseLat = 43.2389;
   static const double _baseLng = 76.8897;
 
-  /// dummyjson gives real-looking streets, but the coordinates are spread
-  /// around the world. For the demo every customer is placed in Almaty
-  /// (stable position from the user id), so the map is useful.
   static (double, double) demoLocation(int id) {
-    final dLat = ((id * 7919) % 1000 - 500) / 500 * 0.035; // ±~4 km
+    final dLat = ((id * 7919) % 1000 - 500) / 500 * 0.035;
     final dLng = ((id * 104729) % 1000 - 500) / 500 * 0.06;
     return (_baseLat + dLat, _baseLng + dLng);
   }
 
-  /// Parses the raw API user.
   factory Customer.fromApi(Map<String, dynamic> json) {
     final id = (json['id'] as num).toInt();
     final address = json['address'] as Map<String, dynamic>? ?? const {};
@@ -47,7 +41,6 @@ class Customer {
     );
   }
 
-  /// Parses our own saved JSON (cache / jobs on disk).
   factory Customer.fromJson(Map<String, dynamic> json) => Customer(
         id: (json['id'] as num).toInt(),
         name: json['name'] as String? ?? '',

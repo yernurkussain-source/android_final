@@ -18,8 +18,6 @@ import '../screens/profile_screen.dart';
 import '../screens/register_screen.dart';
 import '../screens/scan_screen.dart';
 
-/// Turns the AuthCubit stream into a Listenable,
-/// so GoRouter re-checks [redirect] after every login / logout.
 class _AuthRefresh extends ChangeNotifier {
   _AuthRefresh(Stream<Object?> stream) {
     _sub = stream.listen((_) => notifyListeners());
@@ -34,9 +32,6 @@ class _AuthRefresh extends ChangeNotifier {
   }
 }
 
-/// Deep links ("delivery" is the host, the rest is the path):
-///   narxoz://delivery/order/12        -> /order/12
-///   narxoz://delivery/import?d=...    -> /import (order sent by MoodCart)
 GoRouter createRouter(AuthCubit auth) => GoRouter(
       initialLocation: '/',
       refreshListenable: _AuthRefresh(auth.stream),
@@ -46,10 +41,7 @@ GoRouter createRouter(AuthCubit auth) => GoRouter(
         final path = state.matchedLocation;
         final onAuthPage = path == '/login' || path == '/register';
 
-        // Not logged in -> login, remember where the courier wanted to go
-        // (for example a deep link opened on a cold start).
         if (!loggedIn && !onAuthPage) {
-          // Keep the query too (?d=... of a MoodCart import link).
           final from = Uri(
             path: state.uri.path,
             query: state.uri.query.isEmpty ? null : state.uri.query,

@@ -10,7 +10,6 @@ import '../models/courier_stats.dart';
 import '../providers/theme_provider.dart';
 import '../widgets/stat_tile.dart';
 
-/// Courier profile: today's stats, all-time stats, theme, logout.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 

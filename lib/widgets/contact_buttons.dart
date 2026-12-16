@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../models/customer.dart';
 import '../services/contact_service.dart';
 
-/// Call / SMS / Navigate buttons for the courier.
 class ContactButtons extends StatelessWidget {
   const ContactButtons({
     super.key,

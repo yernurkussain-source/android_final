@@ -6,22 +6,15 @@ import '../models/delivery_order.dart';
 import '../models/moodcart_link.dart';
 import '../providers/orders_feed_provider.dart';
 
-/// Live orders from MoodCart through Firebase Firestore.
-///
-/// MoodCart writes every paid order to the `orders` collection;
-/// Firestore pushes it here at once (a stream, no polling), and the order
-/// joins the "New orders" list. The QR code stays as the offline way.
 class CloudOrdersListener {
   CloudOrdersListener({required this.feed, required this.onNewOrder});
 
   final OrdersFeedProvider feed;
 
-  /// Called for an order that just arrived (not for old ones on start).
   final void Function(DeliveryOrder order) onNewOrder;
 
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _sub;
 
-  /// Orders older than this are loaded quietly, without a notification.
   static const _fresh = Duration(minutes: 5);
 
   void start() {
@@ -30,7 +23,7 @@ class CloudOrdersListener {
         .orderBy('createdAt', descending: true)
         .limit(30)
         .snapshots()
-        .listen(_onSnapshot, onError: (Object _) {}); // offline: QR still works
+        .listen(_onSnapshot, onError: (Object _) {});
   }
 
   void _onSnapshot(QuerySnapshot<Map<String, dynamic>> snapshot) {
@@ -44,7 +37,7 @@ class CloudOrdersListener {
       try {
         order = MoodCartLink.parse(payload);
       } on FormatException {
-        continue; // not a MoodCart order: ignore
+        continue;
       }
       final isNew = feed.upsertOrder(order);
 

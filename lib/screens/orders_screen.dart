@@ -11,7 +11,6 @@ import '../widgets/free_order_banner.dart';
 import '../widgets/order_card.dart';
 import '../widgets/state_views.dart';
 
-/// New orders from the API that no courier has taken yet.
 class OrdersScreen extends StatefulWidget {
   const OrdersScreen({super.key});
 
@@ -23,7 +22,6 @@ class _OrdersScreenState extends State<OrdersScreen> {
   final _searchController = TextEditingController();
   Timer? _debounce;
 
-  /// Debounce: filter only 400 ms after the courier stops typing.
   void _onSearchChanged(String value) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 400), () {
@@ -54,7 +52,6 @@ class _OrdersScreenState extends State<OrdersScreen> {
       appBar: AppBar(
         title: const Text('New orders'),
         actions: [
-          // Order from MoodCart: scan its QR code.
           IconButton(
             tooltip: 'Scan MoodCart QR',
             onPressed: () => context.push('/scan'),
@@ -103,7 +100,6 @@ class _OrdersScreenState extends State<OrdersScreen> {
           onRetry: () => context.read<OrdersFeedProvider>().fetchOrders(),
         );
       case LoadState.success:
-        // Hide orders this courier already took.
         final taken = context.watch<DeliveryBloc>().state;
         final orders =
             feed.orders.where((o) => !taken.isTaken(o.id)).toList();

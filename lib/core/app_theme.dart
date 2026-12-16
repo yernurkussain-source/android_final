@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class AppTheme {
   const AppTheme._();
 
-  static const Color brand = Color(0xFFFF6B2C); // delivery orange
+  static const Color brand = Color(0xFFFF6B2C);
   static const Color freeGreen = Color(0xFF1DB954);
 
   static ThemeData light() => _build(Brightness.light);
@@ -27,5 +27,4 @@ class AppTheme {
   }
 }
 
-/// "$12.50"
 String formatPrice(double value) => '\$${value.toStringAsFixed(2)}';

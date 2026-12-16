@@ -35,9 +35,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
     return Scaffold(
       body: SafeArea(
-        // listener = one-time side effects (SnackBar),
-        // builder = widgets. Navigation after success is done by the
-        // router redirect (see core/app_router.dart).
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {
             if (state is AuthError) {

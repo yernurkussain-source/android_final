@@ -4,24 +4,11 @@ import 'customer.dart';
 import 'delivery_order.dart';
 import 'product.dart';
 
-/// Connects the two apps WITHOUT a server.
-///
-/// After checkout MoodCart builds this link and shows it as a QR code
-/// (and as an "Open MoodDrop" button when both apps are on one phone):
-///
-///   `narxoz://delivery/import?d=<base64url(JSON)>`
-///
-/// JSON: {"v":1,"id":1765550000,"n":"azamat","a":"Abay 10","t":119.8,
-///        "i":[["Headphones",59.9,2,"https://..."], ...]}
-///   v = format version, id = order id, n = customer name, a = address,
-///   t = total paid in USD, i = items [title, price USD, quantity, image].
 class MoodCartLink {
   const MoodCartLink._();
 
   static const int version = 1;
 
-  /// [raw] = the whole link (from the QR / deep link) or only the "d" value.
-  /// Throws [FormatException] if it is not a MoodCart order.
   static DeliveryOrder parse(String raw) {
     final text = raw.trim();
     final uri = Uri.tryParse(text);

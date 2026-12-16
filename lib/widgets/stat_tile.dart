@@ -44,7 +44,6 @@ class StatTile extends StatelessWidget {
   }
 }
 
-/// 2 tiles per row on phones, 4 on wide screens.
 class StatGrid extends StatelessWidget {
   const StatGrid({super.key, required this.children});
 
