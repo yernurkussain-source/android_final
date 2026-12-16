@@ -7,6 +7,16 @@ with a **photo + GPS proof**, and **every order whose number ends with 5
 
 > Demo account: **`student@narxoz.kz` / `123456`** (or sign up — stored in SQLite).
 
+## Screenshots
+
+| New orders | Order page (#5 is free) | Free tab | Map |
+|---|---|---|---|
+| <img src="docs/screenshots/orders_free.jpg" width="200" alt="New orders with a green banner: next order #5 is free"> | <img src="docs/screenshots/order_free.jpg" width="200" alt="Order from MoodCart: accept it and it becomes order #5, free"> | <img src="docs/screenshots/free_tab.jpg" width="200" alt="Free tab with a stamp card"> | <img src="docs/screenshots/map.jpg" width="200" alt="Map of orders around Almaty"> |
+
+| My deliveries | Live order from MoodCart |
+|---|---|
+| <img src="docs/screenshots/active.jpg" width="200" alt="My deliveries: five accepted orders, #5 is free"> | <img src="docs/screenshots/live_order.jpg" width="200" alt="Notification: new order from MoodCart, OPEN"> |
+
 ## Features
 
 | Area | What is inside |
