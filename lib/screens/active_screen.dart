@@ -47,7 +47,7 @@ class ActiveScreen extends StatelessWidget {
                                 'Cash to collect: ${formatPrice(cash)}',
                               ),
                               subtitle: Text(
-                                '${active.length} orders on the way',
+                                '${active.length} ${active.length == 1 ? 'order' : 'orders'} on the way',
                               ),
                             ),
                           ),

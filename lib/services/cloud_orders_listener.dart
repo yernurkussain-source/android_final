@@ -23,11 +23,12 @@ class CloudOrdersListener {
 
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _sub;
   StreamSubscription<DeliveryState>? _jobsSub;
-  late DeliveryState _lastJobs = deliveries.state;
+  late DeliveryState _lastJobs;
 
   static const _fresh = Duration(minutes: 5);
 
   void start() {
+    _lastJobs = deliveries.state;
     _sub = FirebaseFirestore.instance
         .collection('orders')
         .orderBy('createdAt', descending: true)
