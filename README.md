@@ -15,7 +15,7 @@ with a **photo + GPS proof**, and **every order whose number ends with 5
 
 | My deliveries | Live order from MoodCart |
 |---|---|
-| <img src="docs/screenshots/active.jpg" width="200" alt="My deliveries: five accepted orders, #5 is free"> | <img src="docs/screenshots/live_order.jpg" width="200" alt="Notification: new order from MoodCart, OPEN"> |
+| <img src="docs/screenshots/active.jpg" width="200" alt="My deliveries: one MoodCart order picked up, cash to collect"> | <img src="docs/screenshots/live_order.jpg" width="200" alt="Notification: new order from MoodCart, OPEN"> |
 
 ## Features
 
