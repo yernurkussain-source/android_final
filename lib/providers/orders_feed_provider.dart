@@ -8,7 +8,7 @@ enum LoadState { loading, success, error }
 
 class OrdersFeedProvider extends ChangeNotifier {
   OrdersFeedProvider(this._api, this._storage)
-      : _imported = _storage.loadImportedOrders();
+    : _imported = _storage.loadImportedOrders();
 
   final ApiService _api;
   final StorageService _storage;
@@ -28,16 +28,19 @@ class OrdersFeedProvider extends ChangeNotifier {
   bool get isOffline => _isOffline;
   DateTime? get savedAt => _storage.cachedOrdersTime;
 
-  List<DeliveryOrder> get allOrders => List.unmodifiable([..._imported, ..._orders]);
+  List<DeliveryOrder> get allOrders =>
+      List.unmodifiable([..._imported, ..._orders]);
 
   List<DeliveryOrder> get orders {
     if (_query.isEmpty) return allOrders;
     final q = _query.toLowerCase();
     return allOrders
-        .where((o) =>
-            o.customer.name.toLowerCase().contains(q) ||
-            o.customer.address.toLowerCase().contains(q) ||
-            '${o.id}' == q)
+        .where(
+          (o) =>
+              o.customer.name.toLowerCase().contains(q) ||
+              o.customer.address.toLowerCase().contains(q) ||
+              '${o.id}' == q,
+        )
         .toList();
   }
 

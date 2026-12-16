@@ -7,7 +7,6 @@ import '../blocs/auth_cubit.dart';
 import '../screens/active_screen.dart';
 import '../screens/delivery_proof_screen.dart';
 import '../screens/free_orders_screen.dart';
-import '../screens/import_screen.dart';
 import '../screens/login_screen.dart';
 import '../screens/main_shell.dart';
 import '../screens/map_screen.dart';
@@ -16,7 +15,6 @@ import '../screens/order_detail_screen.dart';
 import '../screens/orders_screen.dart';
 import '../screens/profile_screen.dart';
 import '../screens/register_screen.dart';
-import '../screens/scan_screen.dart';
 
 class _AuthRefresh extends ChangeNotifier {
   _AuthRefresh(Stream<Object?> stream) {
@@ -33,75 +31,73 @@ class _AuthRefresh extends ChangeNotifier {
 }
 
 GoRouter createRouter(AuthCubit auth) => GoRouter(
-      initialLocation: '/',
-      refreshListenable: _AuthRefresh(auth.stream),
-      errorBuilder: (context, state) => const NotFoundScreen(),
-      redirect: (context, state) {
-        final loggedIn = auth.isLoggedIn;
-        final path = state.matchedLocation;
-        final onAuthPage = path == '/login' || path == '/register';
+  initialLocation: '/',
+  refreshListenable: _AuthRefresh(auth.stream),
+  errorBuilder: (context, state) => const NotFoundScreen(),
+  redirect: (context, state) {
+    final loggedIn = auth.isLoggedIn;
+    final path = state.matchedLocation;
+    final onAuthPage = path == '/login' || path == '/register';
 
-        if (!loggedIn && !onAuthPage) {
-          final from = Uri(
-            path: state.uri.path,
-            query: state.uri.query.isEmpty ? null : state.uri.query,
-          ).toString();
-          return from == '/'
-              ? '/login'
-              : '/login?from=${Uri.encodeComponent(from)}';
-        }
-        if (loggedIn && onAuthPage) {
-          return state.uri.queryParameters['from'] ?? '/';
-        }
-        return null;
-      },
-      routes: [
-        GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
-        GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
-        StatefulShellRoute.indexedStack(
-          builder: (context, state, navigationShell) =>
-              MainShell(navigationShell: navigationShell),
-          branches: [
-            StatefulShellBranch(routes: [
-              GoRoute(path: '/', builder: (_, _) => const OrdersScreen()),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(path: '/active', builder: (_, _) => const ActiveScreen()),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(path: '/map', builder: (_, _) => const MapScreen()),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(
-                  path: '/free', builder: (_, _) => const FreeOrdersScreen()),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(
-                  path: '/profile', builder: (_, _) => const ProfileScreen()),
-            ]),
+    if (!loggedIn && !onAuthPage) {
+      final from = Uri(
+        path: state.uri.path,
+        query: state.uri.query.isEmpty ? null : state.uri.query,
+      ).toString();
+      return from == '/'
+          ? '/login'
+          : '/login?from=${Uri.encodeComponent(from)}';
+    }
+    if (loggedIn && onAuthPage) {
+      return state.uri.queryParameters['from'] ?? '/';
+    }
+    return null;
+  },
+  routes: [
+    GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+    GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) =>
+          MainShell(navigationShell: navigationShell),
+      branches: [
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/', builder: (_, _) => const OrdersScreen())],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/active', builder: (_, _) => const ActiveScreen()),
           ],
         ),
-        GoRoute(
-          path: '/order/:id',
-          builder: (context, state) {
-            final id = int.tryParse(state.pathParameters['id'] ?? '');
-            if (id == null) return const NotFoundScreen();
-            return OrderDetailScreen(orderId: id);
-          },
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/map', builder: (_, _) => const MapScreen())],
         ),
-        GoRoute(path: '/scan', builder: (_, _) => const ScanScreen()),
-        GoRoute(
-          path: '/import',
-          builder: (context, state) =>
-              ImportScreen(data: state.uri.queryParameters['d'] ?? ''),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/free', builder: (_, _) => const FreeOrdersScreen()),
+          ],
         ),
-        GoRoute(
-          path: '/deliver/:id',
-          builder: (context, state) {
-            final id = int.tryParse(state.pathParameters['id'] ?? '');
-            if (id == null) return const NotFoundScreen();
-            return DeliveryProofScreen(orderId: id);
-          },
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen()),
+          ],
         ),
       ],
-    );
+    ),
+    GoRoute(
+      path: '/order/:id',
+      builder: (context, state) {
+        final id = int.tryParse(state.pathParameters['id'] ?? '');
+        if (id == null) return const NotFoundScreen();
+        return OrderDetailScreen(orderId: id);
+      },
+    ),
+    GoRoute(
+      path: '/deliver/:id',
+      builder: (context, state) {
+        final id = int.tryParse(state.pathParameters['id'] ?? '');
+        if (id == null) return const NotFoundScreen();
+        return DeliveryProofScreen(orderId: id);
+      },
+    ),
+  ],
+);

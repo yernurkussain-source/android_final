@@ -11,7 +11,8 @@ class StampCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final start = (orderCounter ~/ FreeOrderRule.cycle) * FreeOrderRule.cycle + 1;
+    final start =
+        (orderCounter ~/ FreeOrderRule.cycle) * FreeOrderRule.cycle + 1;
 
     return Card(
       child: Padding(
@@ -19,13 +20,16 @@ class StampCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Orders #$start – #${start + 9}',
-                style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              'Orders #$start – #${start + 9}',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 12),
             LayoutBuilder(
               builder: (context, constraints) {
                 const gap = 8.0;
-                final size = ((constraints.maxWidth - gap * 4) / 5).floorToDouble();
+                final size = ((constraints.maxWidth - gap * 4) / 5)
+                    .floorToDouble();
                 return Wrap(
                   spacing: gap,
                   runSpacing: gap,
@@ -72,7 +76,9 @@ class _Cell extends StatelessWidget {
     final Color background;
     final Color foreground;
     if (isGift) {
-      background = done ? AppTheme.freeGreen : AppTheme.freeGreen.withValues(alpha: 0.15);
+      background = done
+          ? AppTheme.freeGreen
+          : AppTheme.freeGreen.withValues(alpha: 0.15);
       foreground = done ? Colors.white : AppTheme.freeGreen;
     } else if (done) {
       background = AppTheme.brand;
@@ -104,9 +110,13 @@ class _Cell extends StatelessWidget {
                     : (done ? Icons.check : Icons.circle_outlined),
                 color: foreground,
               ),
-              Text('#$number',
-                  style: TextStyle(
-                      color: foreground, fontWeight: FontWeight.bold)),
+              Text(
+                '#$number',
+                style: TextStyle(
+                  color: foreground,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ],
           ),
         ),

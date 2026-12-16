@@ -29,9 +29,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   void _submit() {
     FocusScope.of(context).unfocus();
-    context
-        .read<AuthCubit>()
-        .register(_name.text, _email.text, _password.text, _confirm.text);
+    context.read<AuthCubit>().register(
+      _name.text,
+      _email.text,
+      _password.text,
+      _confirm.text,
+    );
   }
 
   Widget _field(
@@ -41,18 +44,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
     required bool enabled,
     bool obscure = false,
     TextInputType? keyboard,
-  }) =>
-      Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: TextField(
-          controller: controller,
-          enabled: enabled,
-          obscureText: obscure,
-          keyboardType: keyboard,
-          textInputAction: TextInputAction.next,
-          decoration: InputDecoration(hintText: hint, prefixIcon: Icon(icon)),
-        ),
-      );
+  }) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: TextField(
+      controller: controller,
+      enabled: enabled,
+      obscureText: obscure,
+      keyboardType: keyboard,
+      textInputAction: TextInputAction.next,
+      decoration: InputDecoration(hintText: hint, prefixIcon: Icon(icon)),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -63,10 +65,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
           if (state is AuthError) {
             ScaffoldMessenger.of(context)
               ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(
-                backgroundColor: Theme.of(context).colorScheme.error,
-                content: Text(state.message),
-              ));
+              ..showSnackBar(
+                SnackBar(
+                  backgroundColor: Theme.of(context).colorScheme.error,
+                  content: Text(state.message),
+                ),
+              );
           }
         },
         builder: (context, state) {
@@ -81,19 +85,37 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   children: [
                     const AuthHeader(
                       title: 'Create account',
-                      subtitle: 'Your account is stored on this device (SQLite).',
+                      subtitle:
+                          'Your account is stored on this device (SQLite).',
                     ),
                     const SizedBox(height: 24),
-                    _field(_name, 'Name', Icons.person_outline,
-                        enabled: !loading),
-                    _field(_email, 'Email', Icons.mail_outline,
-                        enabled: !loading,
-                        keyboard: TextInputType.emailAddress),
-                    _field(_password, 'Password (6+ characters)',
-                        Icons.lock_outline,
-                        enabled: !loading, obscure: true),
-                    _field(_confirm, 'Repeat password', Icons.lock_reset,
-                        enabled: !loading, obscure: true),
+                    _field(
+                      _name,
+                      'Name',
+                      Icons.person_outline,
+                      enabled: !loading,
+                    ),
+                    _field(
+                      _email,
+                      'Email',
+                      Icons.mail_outline,
+                      enabled: !loading,
+                      keyboard: TextInputType.emailAddress,
+                    ),
+                    _field(
+                      _password,
+                      'Password (6+ characters)',
+                      Icons.lock_outline,
+                      enabled: !loading,
+                      obscure: true,
+                    ),
+                    _field(
+                      _confirm,
+                      'Repeat password',
+                      Icons.lock_reset,
+                      enabled: !loading,
+                      obscure: true,
+                    ),
                     const SizedBox(height: 8),
                     SizedBox(
                       height: 52,

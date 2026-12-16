@@ -40,10 +40,12 @@ class _LoginScreenState extends State<LoginScreen> {
             if (state is AuthError) {
               ScaffoldMessenger.of(context)
                 ..hideCurrentSnackBar()
-                ..showSnackBar(SnackBar(
-                  backgroundColor: Theme.of(context).colorScheme.error,
-                  content: Text(state.message),
-                ));
+                ..showSnackBar(
+                  SnackBar(
+                    backgroundColor: Theme.of(context).colorScheme.error,
+                    content: Text(state.message),
+                  ),
+                );
             }
           },
           builder: (context, state) {
@@ -58,7 +60,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       const AuthHeader(
                         title: 'MoodDrop Courier',
-                        subtitle: 'Deliver orders. Every order #5, #15, #25 is free.',
+                        subtitle:
+                            'Deliver orders. Every order #5, #15, #25 is free.',
                       ),
                       const SizedBox(height: 28),
                       TextField(
@@ -101,8 +104,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       if (context.select((AuthCubit a) => a.canRegister))
                         TextButton(
-                          onPressed:
-                              loading ? null : () => context.push('/register'),
+                          onPressed: loading
+                              ? null
+                              : () => context.push('/register'),
                           child: const Text('No account? Create one'),
                         ),
                     ],

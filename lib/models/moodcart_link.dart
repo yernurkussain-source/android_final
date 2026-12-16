@@ -16,10 +16,11 @@ class MoodCartLink {
 
     final Map<String, dynamic> json;
     try {
-      json = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(data))))
-          as Map<String, dynamic>;
+      json = jsonDecode(
+        utf8.decode(base64Url.decode(base64Url.normalize(data))),
+      ) as Map<String, dynamic>;
     } catch (_) {
-      throw const FormatException('This is not a MoodCart order QR code');
+      throw const FormatException('This is not a MoodCart order');
     }
     if (json['v'] != version) {
       throw const FormatException('Unsupported MoodCart version');
@@ -28,7 +29,8 @@ class MoodCartLink {
     final id = (json['id'] as num).toInt();
     final rows = json['i'] as List<dynamic>? ?? const [];
     final items = <Product>[
-      for (var k = 0; k < rows.length; k++) _item(k + 1, rows[k] as List<dynamic>),
+      for (var k = 0; k < rows.length; k++)
+        _item(k + 1, rows[k] as List<dynamic>),
     ];
     if (items.isEmpty) throw const FormatException('The order is empty');
 

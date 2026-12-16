@@ -8,11 +8,13 @@ import 'delivery_state.dart';
 
 class DeliveryBloc extends Bloc<DeliveryEvent, DeliveryState> {
   DeliveryBloc(this._storage, {DateTime Function()? clock})
-      : _now = clock ?? DateTime.now,
-        super(DeliveryState(
+    : _now = clock ?? DateTime.now,
+      super(
+        DeliveryState(
           jobs: {for (final j in _storage.loadJobs()) j.order.id: j},
           orderCounter: _storage.orderCounter,
-        )) {
+        ),
+      ) {
     on<AcceptOrder>(_onAccept);
     on<PickUpOrder>(_onPickUp);
     on<CompleteDelivery>(_onComplete);
@@ -39,7 +41,10 @@ class DeliveryBloc extends Bloc<DeliveryEvent, DeliveryState> {
     if (job == null || job.status != JobStatus.accepted) return;
     _save(emit, {
       ...state.jobs,
-      event.orderId: job.copyWith(status: JobStatus.pickedUp, pickedUpAt: _now()),
+      event.orderId: job.copyWith(
+        status: JobStatus.pickedUp,
+        pickedUpAt: _now(),
+      ),
     });
   }
 

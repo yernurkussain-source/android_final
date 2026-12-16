@@ -54,8 +54,9 @@ class ApiService {
 
   Future<Map<String, dynamic>> _get(String path) async {
     try {
-      final response =
-          await _client.get(Uri.parse('$_baseUrl$path')).timeout(_timeout);
+      final response = await _client
+          .get(Uri.parse('$_baseUrl$path'))
+          .timeout(_timeout);
       if (response.statusCode == 404) {
         throw const ApiException('Order not found');
       }

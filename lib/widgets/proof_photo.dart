@@ -21,11 +21,13 @@ class ProofPhoto extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: kIsWeb
-          ? Image.network(path,
+          ? Image.network(
+              path,
               height: height,
               width: double.infinity,
               fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => placeholder)
+              errorBuilder: (_, _, _) => placeholder,
+            )
           : Image.file(
               File(path),
               height: height,

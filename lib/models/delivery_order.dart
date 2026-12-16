@@ -18,6 +18,8 @@ class DeliveryOrder {
 
   final bool fromMoodCart;
 
+  String get itemsLabel => '$itemCount ${itemCount == 1 ? 'item' : 'items'}';
+
   static const double deliveryFee = 1.99;
 
   int get itemCount => items.fold(0, (sum, item) => sum + item.quantity);
@@ -32,27 +34,28 @@ class DeliveryOrder {
     return DeliveryOrder(
       id: (cart['id'] as num).toInt(),
       items: items,
-      total: (cart['discountedTotal'] as num?)?.toDouble() ??
+      total:
+          (cart['discountedTotal'] as num?)?.toDouble() ??
           (cart['total'] as num).toDouble(),
       customer: customer,
     );
   }
 
   factory DeliveryOrder.fromJson(Map<String, dynamic> json) => DeliveryOrder(
-        id: (json['id'] as num).toInt(),
-        items: (json['items'] as List<dynamic>)
-            .map((e) => Product.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        total: (json['total'] as num).toDouble(),
-        customer: Customer.fromJson(json['customer'] as Map<String, dynamic>),
-        fromMoodCart: json['fromMoodCart'] as bool? ?? false,
-      );
+    id: (json['id'] as num).toInt(),
+    items: (json['items'] as List<dynamic>)
+        .map((e) => Product.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    total: (json['total'] as num).toDouble(),
+    customer: Customer.fromJson(json['customer'] as Map<String, dynamic>),
+    fromMoodCart: json['fromMoodCart'] as bool? ?? false,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'items': items.map((e) => e.toJson()).toList(),
-        'total': total,
-        'customer': customer.toJson(),
-        'fromMoodCart': fromMoodCart,
-      };
+    'id': id,
+    'items': items.map((e) => e.toJson()).toList(),
+    'total': total,
+    'customer': customer.toJson(),
+    'fromMoodCart': fromMoodCart,
+  };
 }

@@ -10,7 +10,6 @@ import 'package:final_pro/providers/theme_provider.dart';
 import 'package:final_pro/screens/active_screen.dart';
 import 'package:final_pro/screens/delivery_proof_screen.dart';
 import 'package:final_pro/screens/free_orders_screen.dart';
-import 'package:final_pro/screens/import_screen.dart';
 import 'package:final_pro/screens/login_screen.dart';
 import 'package:final_pro/screens/map_screen.dart';
 import 'package:final_pro/screens/order_detail_screen.dart';
@@ -31,57 +30,47 @@ import 'package:shared_preferences/shared_preferences.dart';
 const _longName = 'Aleksandra-Margarita Konstantinopolskaya';
 
 Map<String, dynamic> _cart(int id) => {
-      'id': id,
-      'userId': id,
-      'total': 1234.5,
-      'discountedTotal': 1111.11,
-      'products': [
-        for (var i = 1; i <= 4; i++)
-          {
-            'id': i,
-            'title': 'Extra large family pack of organic product number $i',
-            'price': 99,
-            'quantity': 12,
-            'discountedTotal': 1188.0,
-            'thumbnail': 'https://example.com/$i.png',
-          },
-      ],
-    };
+  'id': id,
+  'userId': id,
+  'total': 1234.5,
+  'discountedTotal': 1111.11,
+  'products': [
+    for (var i = 1; i <= 4; i++)
+      {
+        'id': i,
+        'title': 'Extra large family pack of organic product number $i',
+        'price': 99,
+        'quantity': 12,
+        'discountedTotal': 1188.0,
+        'thumbnail': 'https://example.com/$i.png',
+      },
+  ],
+};
 
 Map<String, dynamic> _user(int id) => {
-      'id': id,
-      'firstName': _longName,
-      'lastName': 'Surname',
-      'phone': '+7 701 000 00 00',
-      'address': {'address': 'Very long street name 12345, building 7'},
-    };
+  'id': id,
+  'firstName': _longName,
+  'lastName': 'Surname',
+  'phone': '+7 701 000 00 00',
+  'address': {'address': 'Very long street name 12345, building 7'},
+};
 
 final _api = ApiService(
   client: MockClient((request) async {
     final path = request.url.path;
     final body = switch (path) {
-      '/carts' => {'carts': [for (var i = 1; i <= 6; i++) _cart(i)]},
-      '/users' => {'users': [for (var i = 1; i <= 6; i++) _user(i)]},
+      '/carts' => {
+        'carts': [for (var i = 1; i <= 6; i++) _cart(i)],
+      },
+      '/users' => {
+        'users': [for (var i = 1; i <= 6; i++) _user(i)],
+      },
       _ when path.startsWith('/carts/') => _cart(1),
       _ => _user(1),
     };
     return http.Response(jsonEncode(body), 200);
   }),
 );
-
-String _importLink() {
-  final json = {
-    'v': 1,
-    'id': 1765550000,
-    'n': _longName,
-    'a': 'Zhandosov street 55, Narxoz University, Almaty',
-    't': 999.99,
-    'i': [
-      ['Wireless noise cancelling headphones', 59.9, 2, ''],
-    ],
-  };
-  return base64Url.encode(utf8.encode(jsonEncode(json)));
-}
 
 const _sizes = {
   'small phone 320x568': Size(320, 568),
@@ -129,7 +118,6 @@ void main() {
         'Free orders': const FreeOrdersScreen(),
         'Profile': const ProfileScreen(),
         'Delivery proof': DeliveryProofScreen(orderId: orders[1].id),
-        'Import from MoodCart': ImportScreen(data: _importLink()),
         'Login': const LoginScreen(),
         'Register': const RegisterScreen(),
       };
@@ -148,17 +136,17 @@ void main() {
               ),
               BlocProvider.value(value: deliveries),
             ],
-            child: MaterialApp(
-              theme: AppTheme.light(),
-              home: screen.value,
-            ),
+            child: MaterialApp(theme: AppTheme.light(), home: screen.value),
           ),
         );
         await tester.pump(const Duration(milliseconds: 300));
         await tester.pump(const Duration(milliseconds: 300));
 
-        expect(tester.takeException(), isNull,
-            reason: '${screen.key} on ${size.key}');
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: '${screen.key} on ${size.key}',
+        );
       }
 
       await tester.pumpWidget(const SizedBox());

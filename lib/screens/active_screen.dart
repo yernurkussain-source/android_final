@@ -17,10 +17,12 @@ class ActiveScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('My deliveries'),
-          bottom: const TabBar(tabs: [
-            Tab(text: 'In progress'),
-            Tab(text: 'Delivered'),
-          ]),
+          bottom: const TabBar(
+            tabs: [
+              Tab(text: 'In progress'),
+              Tab(text: 'Delivered'),
+            ],
+          ),
         ),
         body: BlocBuilder<DeliveryBloc, DeliveryState>(
           builder: (context, state) {
@@ -41,8 +43,12 @@ class ActiveScreen extends StatelessWidget {
                           Card(
                             child: ListTile(
                               leading: const Icon(Icons.payments_outlined),
-                              title: Text('Cash to collect: ${formatPrice(cash)}'),
-                              subtitle: Text('${active.length} orders on the way'),
+                              title: Text(
+                                'Cash to collect: ${formatPrice(cash)}',
+                              ),
+                              subtitle: Text(
+                                '${active.length} orders on the way',
+                              ),
                             ),
                           ),
                           const SizedBox(height: 8),

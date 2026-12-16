@@ -30,7 +30,7 @@ with a **photo + GPS proof**, and **every order whose number ends with 5
 | Auth (BLoC) | `AuthCubit`, SQLite accounts with salted PBKDF2-SHA256, remember me in secure storage |
 | State | `DeliveryBloc` (events), `AuthCubit`, Provider for theme and the order feed |
 | Offline | Theme before `runApp()`, jobs + order counter + last orders on disk (`jsonEncode`) |
-| MoodCart link | Live orders from the shop app through **Firebase Firestore** (`snapshots()` stream, "🔔 New order" banner). Offline fallback: **QR code** (`mobile_scanner`) or deep link `narxoz://delivery/import?d=…` |
+| MoodCart link | Live orders from the shop app through **Firebase Firestore** (`snapshots()` stream, "🔔 New order" banner); the courier's status goes back to MoodCart live |
 | Bonus | Secure storage, deep link `narxoz://delivery/order/<id>`, debounce, custom icon + splash |
 
 ## Structure
@@ -41,7 +41,7 @@ lib/
 ├── core/        # theme, router (auth redirect, deep links)
 ├── models/      # DeliveryOrder, Product, Customer, DeliveryJob, CourierStats, FreeOrderRule
 ├── providers/   # OrdersFeedProvider (API + offline), ThemeProvider
-├── screens/     # login, register, orders, order detail, active, map, free, profile, proof, scan, import
+├── screens/     # login, register, orders, order detail, active, map, free, profile, proof
 ├── services/    # API, SharedPreferences, secure storage, SQLite, camera + GPS, call/SMS
 └── widgets/     # order card, stamp card, stat tiles, map, contact buttons ...
 ```
@@ -68,11 +68,10 @@ flutter run
 
 1. MoodCart: checkout → the order is written to Firestore (`orders` collection).
 2. MoodDrop listens with `snapshots()` → "🔔 New order from MoodCart" → **OPEN**.
-3. No internet? MoodCart's **Send to courier** sheet shows a QR code: MoodDrop →
-   New orders → scan icon (or paste the link on an emulator). Same phone:
-   **Open MoodDrop** opens it directly.
+3. Accept / Picked up / Confirm delivery → MoodDrop writes `status` back to the
+   same document, and MoodCart shows it live.
 4. Firebase start is wrapped in `try/catch` + timeout: without it the app still
-   starts and the QR code works.
+   starts with the API orders.
 
 ### Deep link
 

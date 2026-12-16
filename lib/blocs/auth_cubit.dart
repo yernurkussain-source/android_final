@@ -6,7 +6,7 @@ import 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   AuthCubit({this._users, this._session, AuthSuccess? restored})
-      : super(restored ?? const AuthInitial());
+    : super(restored ?? const AuthInitial());
 
   final UserRepository? _users;
   final SessionStore? _session;

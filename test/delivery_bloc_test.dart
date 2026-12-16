@@ -8,18 +8,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 DeliveryOrder order(int id, {double total = 10}) => DeliveryOrder(
-      id: id,
-      items: const [],
-      total: total,
-      customer: const Customer(
-        id: 1,
-        name: 'Test',
-        phone: '',
-        address: 'Almaty',
-        latitude: 43.2,
-        longitude: 76.9,
-      ),
-    );
+  id: id,
+  items: const [],
+  total: total,
+  customer: const Customer(
+    id: 1,
+    name: 'Test',
+    phone: '',
+    address: 'Almaty',
+    latitude: 43.2,
+    longitude: 76.9,
+  ),
+);
 
 Future<void> pump() => Future<void>.delayed(Duration.zero);
 

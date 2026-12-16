@@ -20,7 +20,11 @@ class AuthHeader extends StatelessWidget {
             color: AppTheme.brand,
             borderRadius: BorderRadius.circular(20),
           ),
-          child: const Icon(Icons.delivery_dining, color: Colors.white, size: 36),
+          child: const Icon(
+            Icons.delivery_dining,
+            color: Colors.white,
+            size: 36,
+          ),
         ),
         const SizedBox(height: 20),
         Text(
@@ -32,8 +36,10 @@ class AuthHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 6),
-        Text(subtitle,
-            style: TextStyle(color: Theme.of(context).colorScheme.outline)),
+        Text(
+          subtitle,
+          style: TextStyle(color: Theme.of(context).colorScheme.outline),
+        ),
       ],
     );
   }

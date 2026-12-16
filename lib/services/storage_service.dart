@@ -36,9 +36,9 @@ class StorageService {
   }
 
   Future<void> saveJobs(Iterable<DeliveryJob> jobs) => _prefs.setString(
-        _jobsKey,
-        jsonEncode(jobs.map((e) => e.toJson()).toList()),
-      );
+    _jobsKey,
+    jsonEncode(jobs.map((e) => e.toJson()).toList()),
+  );
 
   int get orderCounter => _prefs.getInt(_counterKey) ?? 0;
   Future<void> saveOrderCounter(int value) => _prefs.setInt(_counterKey, value);
@@ -47,8 +47,11 @@ class StorageService {
 
   List<DeliveryOrder> loadImportedOrders() => _decodeOrders(_importedKey);
 
-  Future<void> saveImportedOrders(List<DeliveryOrder> orders) => _prefs
-      .setString(_importedKey, jsonEncode(orders.map((e) => e.toJson()).toList()));
+  Future<void> saveImportedOrders(List<DeliveryOrder> orders) =>
+      _prefs.setString(
+        _importedKey,
+        jsonEncode(orders.map((e) => e.toJson()).toList()),
+      );
 
   List<DeliveryOrder> _decodeOrders(String key) {
     final raw = _prefs.getString(key);
@@ -67,7 +70,9 @@ class StorageService {
 
   Future<void> saveCachedOrders(List<DeliveryOrder> orders) async {
     await _prefs.setString(
-        _feedKey, jsonEncode(orders.map((e) => e.toJson()).toList()));
+      _feedKey,
+      jsonEncode(orders.map((e) => e.toJson()).toList()),
+    );
     await _prefs.setString(_feedTimeKey, DateTime.now().toIso8601String());
   }
 }

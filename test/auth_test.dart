@@ -27,8 +27,10 @@ void main() {
       final repo = memoryRepo();
       await repo.register('Azamat', 'aza@mail.kz', 'secret1');
 
-      expect((await repo.authenticate('aza@mail.kz', 'secret1'))?.name,
-          'Azamat');
+      expect(
+        (await repo.authenticate('aza@mail.kz', 'secret1'))?.name,
+        'Azamat',
+      );
       expect(await repo.authenticate('aza@mail.kz', 'wrong'), isNull);
       expect(await repo.authenticate('nobody@mail.kz', 'secret1'), isNull);
       await repo.close();
@@ -60,8 +62,10 @@ void main() {
 
     test('wrong password: Loading -> Error', () async {
       final cubit = AuthCubit(users: memoryRepo());
-      final states =
-          await statesOf(cubit, () => cubit.login('x@mail.kz', 'bad'));
+      final states = await statesOf(
+        cubit,
+        () => cubit.login('x@mail.kz', 'bad'),
+      );
       expect(states.last, isA<AuthError>());
       await cubit.close();
     });

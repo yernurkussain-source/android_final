@@ -64,42 +64,46 @@ class DeliveryMap extends StatelessWidget {
             userAgentPackageName: 'kz.narxoz.mooddrop',
           ),
         if (courier != null && lineTo != null)
-          PolylineLayer(polylines: [
-            Polyline(
-              points: [courier!, lineTo!],
-              strokeWidth: 4,
-              color: AppTheme.brand.withValues(alpha: 0.8),
-            ),
-          ]),
-        MarkerLayer(markers: [
-          for (final pin in pins)
-            Marker(
-              point: pin.point,
-              width: 44,
-              height: 44,
-              alignment: Alignment.topCenter,
-              child: GestureDetector(
-                onTap: pin.onTap,
-                child: Tooltip(
-                  message: pin.label,
-                  child: Icon(pin.icon, color: pin.color, size: 44),
+          PolylineLayer(
+            polylines: [
+              Polyline(
+                points: [courier!, lineTo!],
+                strokeWidth: 4,
+                color: AppTheme.brand.withValues(alpha: 0.8),
+              ),
+            ],
+          ),
+        MarkerLayer(
+          markers: [
+            for (final pin in pins)
+              Marker(
+                point: pin.point,
+                width: 44,
+                height: 44,
+                alignment: Alignment.topCenter,
+                child: GestureDetector(
+                  onTap: pin.onTap,
+                  child: Tooltip(
+                    message: pin.label,
+                    child: Icon(pin.icon, color: pin.color, size: 44),
+                  ),
                 ),
               ),
-            ),
-          if (courier != null)
-            Marker(
-              point: courier!,
-              width: 22,
-              height: 22,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.blue,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 3),
+            if (courier != null)
+              Marker(
+                point: courier!,
+                width: 22,
+                height: 22,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.blue,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 3),
+                  ),
                 ),
               ),
-            ),
-        ]),
+          ],
+        ),
         const Align(
           alignment: Alignment.bottomRight,
           child: Padding(

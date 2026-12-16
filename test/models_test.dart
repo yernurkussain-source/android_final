@@ -46,6 +46,7 @@ void main() {
     expect(order.items.first.price, isA<double>());
     expect(order.items.first.price, 2.0);
     expect(order.itemCount, 4);
+    expect(order.itemsLabel, '4 items');
     expect(order.customer.name, 'Aruzhan Sadykova');
     expect(order.customer.address, '10 Abay Ave, Almaty');
     expect(order.thumbnail, 'https://example.com/apple.png');

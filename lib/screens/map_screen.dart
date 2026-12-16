@@ -49,8 +49,9 @@ class _MapScreenState extends State<MapScreen> {
     final deliveries = context.watch<DeliveryBloc>().state;
     final feed = context.watch<OrdersFeedProvider>();
     final active = deliveries.active;
-    final fresh =
-        feed.allOrders.where((o) => !deliveries.isTaken(o.id)).toList();
+    final fresh = feed.allOrders
+        .where((o) => !deliveries.isTaken(o.id))
+        .toList();
 
     LatLng? target;
     final me = _me;
@@ -92,8 +93,10 @@ class _MapScreenState extends State<MapScreen> {
             top: 12,
             child: Card(
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -122,11 +125,11 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   static Widget _legend(Color color, String text) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.circle, size: 12, color: color),
-          const SizedBox(width: 6),
-          Text(text, style: const TextStyle(fontSize: 12)),
-        ],
-      );
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(Icons.circle, size: 12, color: color),
+      const SizedBox(width: 6),
+      Text(text, style: const TextStyle(fontSize: 12)),
+    ],
+  );
 }

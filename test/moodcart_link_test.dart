@@ -23,7 +23,7 @@ void main() {
     ],
   };
 
-  test('a MoodCart QR / deep link becomes a delivery order', () {
+  test('a MoodCart order link becomes a delivery order', () {
     final order = MoodCartLink.parse(moodCartLink(payload));
 
     expect(order.id, 1765550000);
@@ -41,11 +41,15 @@ void main() {
     expect(MoodCartLink.parse(d).id, 1765550000);
   });
 
-  test('random QR codes are rejected', () {
-    expect(() => MoodCartLink.parse('https://google.com'),
-        throwsFormatException);
-    expect(() => MoodCartLink.parse(moodCartLink({...payload, 'v': 99})),
-        throwsFormatException);
+  test('random links are rejected', () {
+    expect(
+      () => MoodCartLink.parse('https://google.com'),
+      throwsFormatException,
+    );
+    expect(
+      () => MoodCartLink.parse(moodCartLink({...payload, 'v': 99})),
+      throwsFormatException,
+    );
   });
 
   test('a live order sent twice is updated, not duplicated', () async {

@@ -23,7 +23,8 @@ class Product {
       title: json['title'] as String? ?? 'Item',
       price: price,
       quantity: quantity,
-      total: (json['discountedTotal'] as num?)?.toDouble() ??
+      total:
+          (json['discountedTotal'] as num?)?.toDouble() ??
           (json['total'] as num?)?.toDouble() ??
           price * quantity,
       thumbnail: json['thumbnail'] as String? ?? '',
@@ -31,11 +32,11 @@ class Product {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'price': price,
-        'quantity': quantity,
-        'discountedTotal': total,
-        'thumbnail': thumbnail,
-      };
+    'id': id,
+    'title': title,
+    'price': price,
+    'quantity': quantity,
+    'discountedTotal': total,
+    'thumbnail': thumbnail,
+  };
 }

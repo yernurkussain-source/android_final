@@ -56,48 +56,53 @@ class DeliveryJob extends Equatable {
     String? photoPath,
     double? latitude,
     double? longitude,
-  }) =>
-      DeliveryJob(
-        number: number,
-        order: order,
-        status: status ?? this.status,
-        isFree: isFree,
-        acceptedAt: acceptedAt,
-        pickedUpAt: pickedUpAt ?? this.pickedUpAt,
-        deliveredAt: deliveredAt ?? this.deliveredAt,
-        photoPath: photoPath ?? this.photoPath,
-        latitude: latitude ?? this.latitude,
-        longitude: longitude ?? this.longitude,
-      );
+  }) => DeliveryJob(
+    number: number,
+    order: order,
+    status: status ?? this.status,
+    isFree: isFree,
+    acceptedAt: acceptedAt,
+    pickedUpAt: pickedUpAt ?? this.pickedUpAt,
+    deliveredAt: deliveredAt ?? this.deliveredAt,
+    photoPath: photoPath ?? this.photoPath,
+    latitude: latitude ?? this.latitude,
+    longitude: longitude ?? this.longitude,
+  );
 
   factory DeliveryJob.fromJson(Map<String, dynamic> json) => DeliveryJob(
-        number: (json['number'] as num).toInt(),
-        order: DeliveryOrder.fromJson(json['order'] as Map<String, dynamic>),
-        status: JobStatus.values.asNameMap()[json['status']] ??
-            JobStatus.accepted,
-        isFree: json['isFree'] as bool? ?? false,
-        acceptedAt: DateTime.parse(json['acceptedAt'] as String),
-        pickedUpAt: DateTime.tryParse(json['pickedUpAt'] as String? ?? ''),
-        deliveredAt: DateTime.tryParse(json['deliveredAt'] as String? ?? ''),
-        photoPath: json['photoPath'] as String?,
-        latitude: (json['latitude'] as num?)?.toDouble(),
-        longitude: (json['longitude'] as num?)?.toDouble(),
-      );
+    number: (json['number'] as num).toInt(),
+    order: DeliveryOrder.fromJson(json['order'] as Map<String, dynamic>),
+    status: JobStatus.values.asNameMap()[json['status']] ?? JobStatus.accepted,
+    isFree: json['isFree'] as bool? ?? false,
+    acceptedAt: DateTime.parse(json['acceptedAt'] as String),
+    pickedUpAt: DateTime.tryParse(json['pickedUpAt'] as String? ?? ''),
+    deliveredAt: DateTime.tryParse(json['deliveredAt'] as String? ?? ''),
+    photoPath: json['photoPath'] as String?,
+    latitude: (json['latitude'] as num?)?.toDouble(),
+    longitude: (json['longitude'] as num?)?.toDouble(),
+  );
 
   Map<String, dynamic> toJson() => {
-        'number': number,
-        'order': order.toJson(),
-        'status': status.name,
-        'isFree': isFree,
-        'acceptedAt': acceptedAt.toIso8601String(),
-        'pickedUpAt': pickedUpAt?.toIso8601String(),
-        'deliveredAt': deliveredAt?.toIso8601String(),
-        'photoPath': photoPath,
-        'latitude': latitude,
-        'longitude': longitude,
-      };
+    'number': number,
+    'order': order.toJson(),
+    'status': status.name,
+    'isFree': isFree,
+    'acceptedAt': acceptedAt.toIso8601String(),
+    'pickedUpAt': pickedUpAt?.toIso8601String(),
+    'deliveredAt': deliveredAt?.toIso8601String(),
+    'photoPath': photoPath,
+    'latitude': latitude,
+    'longitude': longitude,
+  };
 
   @override
-  List<Object?> get props =>
-      [number, order.id, status, deliveredAt, photoPath, latitude, longitude];
+  List<Object?> get props => [
+    number,
+    order.id,
+    status,
+    deliveredAt,
+    photoPath,
+    latitude,
+    longitude,
+  ];
 }

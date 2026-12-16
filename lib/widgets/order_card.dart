@@ -63,7 +63,7 @@ class OrderCard extends StatelessWidget {
                       runSpacing: 4,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        Text('${order.itemCount} items'),
+                        Text(order.itemsLabel),
                         if (job != null) _StatusChip(job: job),
                         if (job?.isFree ?? false) const FreeChip(),
                         if (order.fromMoodCart) const _MoodCartChip(),
@@ -82,8 +82,9 @@ class OrderCard extends StatelessWidget {
                         job?.isFree ?? false
                             ? '\$0'
                             : formatPrice(order.totalWithDelivery),
-                        style: theme.textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.bold),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
@@ -133,17 +134,20 @@ class _MoodCartChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.inverseSurface,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Text('MoodCart',
-            style: TextStyle(
-                color: Theme.of(context).colorScheme.onInverseSurface,
-                fontSize: 12,
-                fontWeight: FontWeight.bold)),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.inverseSurface,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Text(
+      'MoodCart',
+      style: TextStyle(
+        color: Theme.of(context).colorScheme.onInverseSurface,
+        fontSize: 12,
+        fontWeight: FontWeight.bold,
+      ),
+    ),
+  );
 }
 
 class FreeChip extends StatelessWidget {
@@ -151,15 +155,18 @@ class FreeChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        decoration: BoxDecoration(
-          color: AppTheme.freeGreen,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: const Text('FREE',
-            style: TextStyle(
-                color: Colors.white,
-                fontSize: 12,
-                fontWeight: FontWeight.bold)),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+    decoration: BoxDecoration(
+      color: AppTheme.freeGreen,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: const Text(
+      'FREE',
+      style: TextStyle(
+        color: Colors.white,
+        fontSize: 12,
+        fontWeight: FontWeight.bold,
+      ),
+    ),
+  );
 }

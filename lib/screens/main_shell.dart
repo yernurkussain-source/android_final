@@ -17,8 +17,7 @@ class MainShell extends StatelessWidget {
       body: navigationShell,
       bottomNavigationBar: BlocBuilder<DeliveryBloc, DeliveryState>(
         buildWhen: (a, b) =>
-            a.active.length != b.active.length ||
-            a.isNextFree != b.isNextFree,
+            a.active.length != b.active.length || a.isNextFree != b.isNextFree,
         builder: (context, s) {
           final active = s.active.length;
           return NavigationBar(

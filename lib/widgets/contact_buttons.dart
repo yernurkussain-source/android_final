@@ -15,8 +15,11 @@ class ContactButtons extends StatelessWidget {
   final String orderLabel;
   final ContactService service;
 
-  Future<void> _run(BuildContext context, Future<bool> Function() action,
-      String error) async {
+  Future<void> _run(
+    BuildContext context,
+    Future<bool> Function() action,
+    String error,
+  ) async {
     final messenger = ScaffoldMessenger.of(context);
     if (!await action()) {
       messenger.showSnackBar(SnackBar(content: Text(error)));
@@ -32,8 +35,11 @@ class ContactButtons extends StatelessWidget {
       children: [
         FilledButton.tonalIcon(
           onPressed: hasPhone
-              ? () => _run(context, () => service.call(customer.phone),
-                  'Could not open the phone app')
+              ? () => _run(
+                  context,
+                  () => service.call(customer.phone),
+                  'Could not open the phone app',
+                )
               : null,
           icon: const Icon(Icons.call),
           label: const Text('Call'),
@@ -42,18 +48,22 @@ class ContactButtons extends StatelessWidget {
           onPressed: hasPhone
               ? () => _run(
                   context,
-                  () => service.sms(customer.phone,
-                      'Hi ${customer.name}! Your MoodDrop $orderLabel is on the way.'),
-                  'Could not open the SMS app')
+                  () => service.sms(
+                    customer.phone,
+                    'Hi ${customer.name}! Your MoodDrop $orderLabel is on the way.',
+                  ),
+                  'Could not open the SMS app',
+                )
               : null,
           icon: const Icon(Icons.sms_outlined),
           label: const Text('SMS'),
         ),
         FilledButton.tonalIcon(
           onPressed: () => _run(
-              context,
-              () => service.navigate(customer.latitude, customer.longitude),
-              'Could not open maps'),
+            context,
+            () => service.navigate(customer.latitude, customer.longitude),
+            'Could not open maps',
+          ),
           icon: const Icon(Icons.navigation_outlined),
           label: const Text('Navigate'),
         ),

@@ -33,7 +33,9 @@ class Customer {
     final street = address['address'] as String? ?? 'Unknown street';
     return Customer(
       id: id,
-      name: '$first $last'.trim().isEmpty ? 'Customer #$id' : '$first $last'.trim(),
+      name: '$first $last'.trim().isEmpty
+          ? 'Customer #$id'
+          : '$first $last'.trim(),
       phone: json['phone'] as String? ?? '',
       address: '$street, Almaty',
       latitude: lat,
@@ -42,20 +44,20 @@ class Customer {
   }
 
   factory Customer.fromJson(Map<String, dynamic> json) => Customer(
-        id: (json['id'] as num).toInt(),
-        name: json['name'] as String? ?? '',
-        phone: json['phone'] as String? ?? '',
-        address: json['address'] as String? ?? '',
-        latitude: (json['latitude'] as num).toDouble(),
-        longitude: (json['longitude'] as num).toDouble(),
-      );
+    id: (json['id'] as num).toInt(),
+    name: json['name'] as String? ?? '',
+    phone: json['phone'] as String? ?? '',
+    address: json['address'] as String? ?? '',
+    latitude: (json['latitude'] as num).toDouble(),
+    longitude: (json['longitude'] as num).toDouble(),
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'phone': phone,
-        'address': address,
-        'latitude': latitude,
-        'longitude': longitude,
-      };
+    'id': id,
+    'name': name,
+    'phone': phone,
+    'address': address,
+    'latitude': latitude,
+    'longitude': longitude,
+  };
 }

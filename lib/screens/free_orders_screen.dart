@@ -40,22 +40,27 @@ class FreeOrdersScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.card_giftcard,
-                        color: Colors.white, size: 40),
+                    const Icon(
+                      Icons.card_giftcard,
+                      color: Colors.white,
+                      size: 40,
+                    ),
                     const SizedBox(height: 12),
                     Text(
                       s.isNextFree
                           ? 'Next order #${s.nextNumber} is FREE!'
                           : 'Free order in $left',
                       style: theme.textTheme.headlineMedium?.copyWith(
-                          color: Colors.white, fontWeight: FontWeight.w800),
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       s.isNextFree
                           ? 'Accept any order — the customer pays \$0.'
                           : 'Order #${s.nextFreeNumber} will cost the '
-                              'customer \$0 (items + delivery).',
+                                'customer \$0 (items + delivery).',
                       style: const TextStyle(color: Colors.white),
                     ),
                   ],
@@ -64,20 +69,22 @@ class FreeOrdersScreen extends StatelessWidget {
               const SizedBox(height: 12),
               StampCard(orderCounter: s.orderCounter),
               const SizedBox(height: 12),
-              StatGrid(children: [
-                StatTile(
-                  icon: Icons.card_giftcard,
-                  value: '${stats.freeOrders}',
-                  label: 'Free orders delivered',
-                  color: AppTheme.freeGreen,
-                ),
-                StatTile(
-                  icon: Icons.savings_outlined,
-                  value: formatPrice(stats.freeAmount),
-                  label: 'Customers saved',
-                  color: AppTheme.freeGreen,
-                ),
-              ]),
+              StatGrid(
+                children: [
+                  StatTile(
+                    icon: Icons.card_giftcard,
+                    value: '${stats.freeOrders}',
+                    label: 'Free orders delivered',
+                    color: AppTheme.freeGreen,
+                  ),
+                  StatTile(
+                    icon: Icons.savings_outlined,
+                    value: formatPrice(stats.freeAmount),
+                    label: 'Customers saved',
+                    color: AppTheme.freeGreen,
+                  ),
+                ],
+              ),
               const SizedBox(height: 16),
               Card(
                 child: Padding(
@@ -88,11 +95,14 @@ class FreeOrdersScreen extends StatelessWidget {
                       Text('How it works', style: theme.textTheme.titleMedium),
                       const SizedBox(height: 8),
                       const Text(
-                          '1. Every accepted order gets the next number: #1, #2, #3 ...'),
+                        '1. Every accepted order gets the next number: #1, #2, #3 ...',
+                      ),
                       const Text(
-                          '2. If the number ends with 5 — #5, #15, #25 — the order is free.'),
+                        '2. If the number ends with 5 — #5, #15, #25 — the order is free.',
+                      ),
                       const Text(
-                          '3. The courier sees "FREE" and does not collect any cash.'),
+                        '3. The courier sees "FREE" and does not collect any cash.',
+                      ),
                     ],
                   ),
                 ),

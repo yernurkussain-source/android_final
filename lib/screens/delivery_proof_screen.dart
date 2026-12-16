@@ -38,12 +38,17 @@ class _DeliveryProofScreenState extends State<DeliveryProofScreen> {
   void _toast(String text, {bool settings = false}) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text(text),
-        action: settings
-            ? const SnackBarAction(label: 'SETTINGS', onPressed: openAppSettings)
-            : null,
-      ));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(text),
+          action: settings
+              ? const SnackBarAction(
+                  label: 'SETTINGS',
+                  onPressed: openAppSettings,
+                )
+              : null,
+        ),
+      );
   }
 
   Future<void> _pickPhoto(ImageSource source) async {
@@ -83,17 +88,18 @@ class _DeliveryProofScreenState extends State<DeliveryProofScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final router = GoRouter.of(context);
     try {
-      final saved =
-          await widget.service.savePermanently(photo, widget.orderId);
-      bloc.add(CompleteDelivery(
-        widget.orderId,
-        photoPath: saved,
-        latitude: _position?.latitude,
-        longitude: _position?.longitude,
-      ));
-      messenger.showSnackBar(SnackBar(
-        content: Text('Order #$number delivered'),
-      ));
+      final saved = await widget.service.savePermanently(photo, widget.orderId);
+      bloc.add(
+        CompleteDelivery(
+          widget.orderId,
+          photoPath: saved,
+          latitude: _position?.latitude,
+          longitude: _position?.longitude,
+        ),
+      );
+      messenger.showSnackBar(
+        SnackBar(content: Text('Order #$number delivered')),
+      );
       router.pop();
     } catch (_) {
       if (mounted) {
@@ -135,7 +141,9 @@ class _DeliveryProofScreenState extends State<DeliveryProofScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final job = context.select((DeliveryBloc b) => b.state.jobFor(widget.orderId));
+    final job = context.select(
+      (DeliveryBloc b) => b.state.jobFor(widget.orderId),
+    );
     final theme = Theme.of(context);
 
     if (job == null) {
@@ -153,17 +161,22 @@ class _DeliveryProofScreenState extends State<DeliveryProofScreen> {
           Card(
             child: ListTile(
               leading: const Icon(Icons.location_on_outlined),
-              title: Text(job.order.customer.address,
-                  maxLines: 2, overflow: TextOverflow.ellipsis),
+              title: Text(
+                job.order.customer.address,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
               subtitle: Text(
-                '${job.order.itemCount} items · '
+                '${job.order.itemsLabel} · '
                 '${job.isFree ? 'FREE — collect \$0' : 'collect ${formatPrice(job.cashToCollect)}'}',
               ),
             ),
           ),
           const SizedBox(height: 12),
-          Text('1. Photo of the handed-over order',
-              style: theme.textTheme.titleMedium),
+          Text(
+            '1. Photo of the handed-over order',
+            style: theme.textTheme.titleMedium,
+          ),
           const SizedBox(height: 8),
           if (_photoPath != null) ...[
             ProofPhoto(path: _photoPath!),
@@ -184,16 +197,18 @@ class _DeliveryProofScreenState extends State<DeliveryProofScreen> {
                       height: 24,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : Icon(_position != null
-                      ? Icons.my_location
-                      : Icons.location_disabled),
+                  : Icon(
+                      _position != null
+                          ? Icons.my_location
+                          : Icons.location_disabled,
+                    ),
               title: Text(
                 _position != null
                     ? '${_position!.latitude.toStringAsFixed(5)}, '
-                        '${_position!.longitude.toStringAsFixed(5)}'
+                          '${_position!.longitude.toStringAsFixed(5)}'
                     : _locating
-                        ? 'Getting location...'
-                        : (_gpsError ?? 'Added after the photo'),
+                    ? 'Getting location...'
+                    : (_gpsError ?? 'Added after the photo'),
               ),
               subtitle: _position != null
                   ? Text('±${_position!.accuracy.toStringAsFixed(0)} m')

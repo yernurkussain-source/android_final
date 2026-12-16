@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
 class NetworkImageBox extends StatelessWidget {
-  const NetworkImageBox({super.key, required this.url, this.fit = BoxFit.cover});
+  const NetworkImageBox({
+    super.key,
+    required this.url,
+    this.fit = BoxFit.cover,
+  });
 
   final String url;
   final BoxFit fit;
@@ -32,7 +36,7 @@ class NetworkImageBox extends StatelessWidget {
   }
 
   Widget _fallback(Color color) => ColoredBox(
-        color: color,
-        child: const Center(child: Icon(Icons.image_not_supported_outlined)),
-      );
+    color: color,
+    child: const Center(child: Icon(Icons.image_not_supported_outlined)),
+  );
 }

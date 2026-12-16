@@ -89,10 +89,14 @@ class _Details extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         _FreeNotice(job: job, state: state),
-                        Text(order.customer.name,
-                            style: theme.textTheme.headlineSmall),
-                        Text(order.customer.address,
-                            style: TextStyle(color: theme.colorScheme.outline)),
+                        Text(
+                          order.customer.name,
+                          style: theme.textTheme.headlineSmall,
+                        ),
+                        Text(
+                          order.customer.address,
+                          style: TextStyle(color: theme.colorScheme.outline),
+                        ),
                         if (order.customer.phone.isNotEmpty)
                           Text(order.customer.phone),
                         const SizedBox(height: 12),
@@ -112,8 +116,10 @@ class _Details extends StatelessWidget {
                               zoom: 14,
                               pins: [
                                 MapPin(
-                                  point: LatLng(order.customer.latitude,
-                                      order.customer.longitude),
+                                  point: LatLng(
+                                    order.customer.latitude,
+                                    order.customer.longitude,
+                                  ),
                                   label: order.customer.address,
                                 ),
                               ],
@@ -138,26 +144,35 @@ class _Details extends StatelessWidget {
                             ),
                           ),
                         const Divider(),
-                        _row('Delivery', formatPrice(DeliveryOrder.deliveryFee)),
+                        _row(
+                          'Delivery',
+                          formatPrice(DeliveryOrder.deliveryFee),
+                        ),
                         _row(
                           'Collect from customer',
                           job?.isFree ?? false
                               ? '\$0.00'
                               : formatPrice(order.totalWithDelivery),
                           bold: true,
-                          color: job?.isFree ?? false ? AppTheme.freeGreen : null,
+                          color: job?.isFree ?? false
+                              ? AppTheme.freeGreen
+                              : null,
                         ),
                         if (job != null && job.isDelivered) ...[
                           const SizedBox(height: 16),
-                          Text('Proof of delivery',
-                              style: theme.textTheme.titleMedium),
+                          Text(
+                            'Proof of delivery',
+                            style: theme.textTheme.titleMedium,
+                          ),
                           const SizedBox(height: 8),
                           if (job.photoPath != null)
                             ProofPhoto(path: job.photoPath!),
                           const SizedBox(height: 4),
                           if (job.hasLocation)
-                            Text('GPS: ${job.latitude!.toStringAsFixed(5)}, '
-                                '${job.longitude!.toStringAsFixed(5)}'),
+                            Text(
+                              'GPS: ${job.latitude!.toStringAsFixed(5)}, '
+                              '${job.longitude!.toStringAsFixed(5)}',
+                            ),
                         ],
                       ],
                     ),
@@ -172,7 +187,12 @@ class _Details extends StatelessWidget {
     );
   }
 
-  static Widget _row(String label, String value, {bool bold = false, Color? color}) {
+  static Widget _row(
+    String label,
+    String value, {
+    bool bold = false,
+    Color? color,
+  }) {
     final style = TextStyle(
       fontWeight: bold ? FontWeight.bold : null,
       fontSize: bold ? 16 : null,
@@ -203,7 +223,8 @@ class _FreeNotice extends StatelessWidget {
     if (job != null && job.isFree) {
       text = 'Order #${job.number} is FREE — don\'t collect cash!';
     } else if (job == null && state.isNextFree) {
-      text = 'Accept it and it becomes order #${state.nextNumber} — FREE '
+      text =
+          'Accept it and it becomes order #${state.nextNumber} — FREE '
           'for the customer';
     } else {
       text = null;
@@ -215,11 +236,17 @@ class _FreeNotice extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
         leading: const Icon(Icons.card_giftcard, color: Colors.white),
-        title: Text(text,
-            style: const TextStyle(
-                color: Colors.white, fontWeight: FontWeight.bold)),
-        subtitle: const Text('Every order ending with 5 is on us',
-            style: TextStyle(color: Colors.white)),
+        title: Text(
+          text,
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        subtitle: const Text(
+          'Every order ending with 5 is on us',
+          style: TextStyle(color: Colors.white),
+        ),
       ),
     );
   }
@@ -238,30 +265,30 @@ class _ActionBar extends StatelessWidget {
 
     final Widget button = switch (job?.status) {
       null => FilledButton.icon(
-          onPressed: () {
-            bloc.add(AcceptOrder(order));
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Order accepted. Go to the store!')),
-            );
-          },
-          icon: const Icon(Icons.check),
-          label: const Text('Accept order'),
-        ),
+        onPressed: () {
+          bloc.add(AcceptOrder(order));
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Order accepted. Go to the store!')),
+          );
+        },
+        icon: const Icon(Icons.check),
+        label: const Text('Accept order'),
+      ),
       JobStatus.accepted => FilledButton.icon(
-          onPressed: () => bloc.add(PickUpOrder(order.id)),
-          icon: const Icon(Icons.shopping_bag),
-          label: const Text('Picked up from store'),
-        ),
+        onPressed: () => bloc.add(PickUpOrder(order.id)),
+        icon: const Icon(Icons.shopping_bag),
+        label: const Text('Picked up from store'),
+      ),
       JobStatus.pickedUp => FilledButton.icon(
-          onPressed: () => context.push('/deliver/${order.id}'),
-          icon: const Icon(Icons.photo_camera),
-          label: const Text('Confirm delivery'),
-        ),
+        onPressed: () => context.push('/deliver/${order.id}'),
+        icon: const Icon(Icons.photo_camera),
+        label: const Text('Confirm delivery'),
+      ),
       JobStatus.delivered => FilledButton.icon(
-          onPressed: null,
-          icon: const Icon(Icons.check_circle),
-          label: const Text('Delivered'),
-        ),
+        onPressed: null,
+        icon: const Icon(Icons.check_circle),
+        label: const Text('Delivered'),
+      ),
     };
 
     return SafeArea(

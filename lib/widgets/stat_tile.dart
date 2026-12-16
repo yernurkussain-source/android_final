@@ -29,14 +29,19 @@ class StatTile extends StatelessWidget {
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
-              child: Text(value,
-                  style: theme.textTheme.headlineSmall
-                      ?.copyWith(fontWeight: FontWeight.bold)),
+              child: Text(
+                value,
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
-            Text(label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: theme.colorScheme.outline)),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: theme.colorScheme.outline),
+            ),
           ],
         ),
       ),
@@ -51,19 +56,16 @@ class StatGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, constraints) {
-          final columns = constraints.maxWidth > 600 ? 4 : 2;
-          const gap = 8.0;
-          final width =
-              ((constraints.maxWidth - gap * (columns - 1)) / columns)
-                  .floorToDouble();
-          return Wrap(
-            spacing: gap,
-            runSpacing: gap,
-            children: [
-              for (final c in children) SizedBox(width: width, child: c),
-            ],
-          );
-        },
+    builder: (context, constraints) {
+      final columns = constraints.maxWidth > 600 ? 4 : 2;
+      const gap = 8.0;
+      final width = ((constraints.maxWidth - gap * (columns - 1)) / columns)
+          .floorToDouble();
+      return Wrap(
+        spacing: gap,
+        runSpacing: gap,
+        children: [for (final c in children) SizedBox(width: width, child: c)],
       );
+    },
+  );
 }

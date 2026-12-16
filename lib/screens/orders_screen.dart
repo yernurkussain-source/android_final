@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../blocs/delivery_bloc.dart';
@@ -49,17 +48,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
     final feed = context.watch<OrdersFeedProvider>();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('New orders'),
-        actions: [
-          IconButton(
-            tooltip: 'Scan MoodCart QR',
-            onPressed: () => context.push('/scan'),
-            icon: const Icon(Icons.qr_code_scanner),
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
+      appBar: AppBar(title: const Text('New orders')),
       body: Column(
         children: [
           Padding(
@@ -101,8 +90,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
         );
       case LoadState.success:
         final taken = context.watch<DeliveryBloc>().state;
-        final orders =
-            feed.orders.where((o) => !taken.isTaken(o.id)).toList();
+        final orders = feed.orders.where((o) => !taken.isTaken(o.id)).toList();
 
         return RefreshIndicator(
           onRefresh: _onRefresh,

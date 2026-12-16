@@ -8,14 +8,14 @@ class NotFoundScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(),
-        body: EmptyView(
-          icon: Icons.link_off,
-          title: 'Page not found',
-          action: FilledButton(
-            onPressed: () => context.go('/'),
-            child: const Text('Go to orders'),
-          ),
-        ),
-      );
+    appBar: AppBar(),
+    body: EmptyView(
+      icon: Icons.link_off,
+      title: 'Page not found',
+      action: FilledButton(
+        onPressed: () => context.go('/'),
+        child: const Text('Go to orders'),
+      ),
+    ),
+  );
 }

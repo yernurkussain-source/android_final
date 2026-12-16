@@ -32,12 +32,13 @@ class CourierStats {
     );
   }
 
-  static CourierStats forDay(Iterable<DeliveryJob> jobs, DateTime day) =>
-      from(jobs.where((j) {
-        final d = j.deliveredAt;
-        return d != null &&
-            d.year == day.year &&
-            d.month == day.month &&
-            d.day == day.day;
-      }));
+  static CourierStats forDay(Iterable<DeliveryJob> jobs, DateTime day) => from(
+    jobs.where((j) {
+      final d = j.deliveredAt;
+      return d != null &&
+          d.year == day.year &&
+          d.month == day.month &&
+          d.day == day.day;
+    }),
+  );
 }
