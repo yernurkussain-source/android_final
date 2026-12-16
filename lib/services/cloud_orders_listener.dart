@@ -2,18 +2,28 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../blocs/delivery_bloc.dart';
+import '../blocs/delivery_state.dart';
+import '../models/delivery_job.dart';
 import '../models/delivery_order.dart';
 import '../models/moodcart_link.dart';
 import '../providers/orders_feed_provider.dart';
 
 class CloudOrdersListener {
-  CloudOrdersListener({required this.feed, required this.onNewOrder});
+  CloudOrdersListener({
+    required this.feed,
+    required this.deliveries,
+    required this.onNewOrder,
+  });
 
   final OrdersFeedProvider feed;
+  final DeliveryBloc deliveries;
 
   final void Function(DeliveryOrder order) onNewOrder;
 
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _sub;
+  StreamSubscription<DeliveryState>? _jobsSub;
+  late DeliveryState _lastJobs = deliveries.state;
 
   static const _fresh = Duration(minutes: 5);
 
@@ -24,6 +34,32 @@ class CloudOrdersListener {
         .limit(30)
         .snapshots()
         .listen(_onSnapshot, onError: (Object _) {});
+    _jobsSub = deliveries.stream.listen(_onJobs);
+  }
+
+  void _onJobs(DeliveryState next) {
+    for (final job in next.jobs.values) {
+      final before = _lastJobs.jobFor(job.order.id);
+      if (job.order.fromMoodCart && before?.status != job.status) {
+        reportStatus(job);
+      }
+    }
+    _lastJobs = next;
+  }
+
+  static Future<void> reportStatus(DeliveryJob job) async {
+    try {
+      await FirebaseFirestore.instance
+          .collection('orders')
+          .doc('${job.order.id}')
+          .update({
+            'status': job.status.name,
+            'courierNumber': job.number,
+            'isFree': job.isFree,
+            'statusAt': FieldValue.serverTimestamp(),
+          })
+          .timeout(const Duration(seconds: 8));
+    } catch (_) {}
   }
 
   void _onSnapshot(QuerySnapshot<Map<String, dynamic>> snapshot) {
@@ -42,11 +78,15 @@ class CloudOrdersListener {
       final isNew = feed.upsertOrder(order);
 
       final createdAt = (data?['createdAt'] as Timestamp?)?.toDate();
-      final fresh = createdAt != null &&
+      final fresh =
+          createdAt != null &&
           DateTime.now().difference(createdAt).abs() < _fresh;
       if (isNew && fresh) onNewOrder(order);
     }
   }
 
-  void dispose() => _sub?.cancel();
+  void dispose() {
+    _sub?.cancel();
+    _jobsSub?.cancel();
+  }
 }

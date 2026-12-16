@@ -44,13 +44,15 @@ Future<void> main() async {
     cloudOrders = true;
   } catch (_) {}
 
-  runApp(MoodDropApp(
-    cloudOrders: cloudOrders,
-    storage: storage,
-    users: hasSqlite ? UserRepository() : null,
-    session: session,
-    restoredUser: restoredUser,
-  ));
+  runApp(
+    MoodDropApp(
+      cloudOrders: cloudOrders,
+      storage: storage,
+      users: hasSqlite ? UserRepository() : null,
+      session: session,
+      restoredUser: restoredUser,
+    ),
+  );
 }
 
 class MoodDropApp extends StatelessWidget {
@@ -82,11 +84,8 @@ class MoodDropApp extends StatelessWidget {
               OrdersFeedProvider(api ?? ApiService(), storage)..fetchOrders(),
         ),
         BlocProvider(
-          create: (_) => AuthCubit(
-            users: users,
-            session: session,
-            restored: restoredUser,
-          ),
+          create: (_) =>
+              AuthCubit(users: users, session: session, restored: restoredUser),
         ),
         BlocProvider(create: (_) => DeliveryBloc(storage)),
       ],
@@ -115,6 +114,7 @@ class _AppViewState extends State<_AppView> {
     if (widget.cloudOrders) {
       _cloud = CloudOrdersListener(
         feed: context.read<OrdersFeedProvider>(),
+        deliveries: context.read<DeliveryBloc>(),
         onNewOrder: _announce,
       )..start();
     }
@@ -124,14 +124,16 @@ class _AppViewState extends State<_AppView> {
     HapticFeedback.heavyImpact();
     _messenger.currentState
       ?..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text('🔔 New order from MoodCart: ${order.customer.name}'),
-        duration: const Duration(seconds: 6),
-        action: SnackBarAction(
-          label: 'OPEN',
-          onPressed: () => _router.push('/order/${order.id}'),
+      ..showSnackBar(
+        SnackBar(
+          content: Text('🔔 New order from MoodCart: ${order.customer.name}'),
+          duration: const Duration(seconds: 6),
+          action: SnackBarAction(
+            label: 'OPEN',
+            onPressed: () => _router.push('/order/${order.id}'),
+          ),
         ),
-      ));
+      );
   }
 
   @override
