@@ -58,9 +58,9 @@ class FreeOrdersScreen extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       s.isNextFree
-                          ? 'Accept any order — the customer pays \$0.'
+                          ? 'Accept any order — the customer pays 0 ₸.'
                           : 'Order #${s.nextFreeNumber} will cost the '
-                                'customer \$0 (items + delivery).',
+                                'customer 0 ₸ (items + delivery).',
                       style: const TextStyle(color: Colors.white),
                     ),
                   ],

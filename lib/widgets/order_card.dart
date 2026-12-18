@@ -80,7 +80,7 @@ class OrderCard extends StatelessWidget {
                       fit: BoxFit.scaleDown,
                       child: Text(
                         job?.isFree ?? false
-                            ? '\$0'
+                            ? '0 ₸'
                             : formatPrice(order.totalWithDelivery),
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,

@@ -29,4 +29,4 @@ class AppTheme {
   }
 }
 
-String formatPrice(double value) => '\$${value.toStringAsFixed(2)}';
+String formatPrice(double value) => '${value.toStringAsFixed(0)} ₸';

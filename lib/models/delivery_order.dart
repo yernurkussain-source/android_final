@@ -20,7 +20,7 @@ class DeliveryOrder {
 
   String get itemsLabel => '$itemCount ${itemCount == 1 ? 'item' : 'items'}';
 
-  static const double deliveryFee = 1.99;
+  static const double deliveryFee = 500;
 
   int get itemCount => items.fold(0, (sum, item) => sum + item.quantity);
   double get totalWithDelivery => total + deliveryFee;

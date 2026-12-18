@@ -151,7 +151,7 @@ class _Details extends StatelessWidget {
                         _row(
                           'Collect from customer',
                           job?.isFree ?? false
-                              ? '\$0.00'
+                              ? '0 ₸'
                               : formatPrice(order.totalWithDelivery),
                           bold: true,
                           color: job?.isFree ?? false

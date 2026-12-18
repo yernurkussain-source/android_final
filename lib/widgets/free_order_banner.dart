@@ -21,8 +21,8 @@ class FreeOrderBanner extends StatelessWidget {
             ? 'Next order #${s.nextNumber} is FREE'
             : '$left more ${left == 1 ? 'order' : 'orders'} until a FREE one';
         final subtitle = isFree
-            ? 'The customer pays \$0 — don\'t collect cash'
-            : 'Order #${s.nextFreeNumber} will cost the customer \$0';
+            ? 'The customer pays 0 ₸ — don\'t collect cash'
+            : 'Order #${s.nextFreeNumber} will cost the customer 0 ₸';
 
         return Material(
           borderRadius: BorderRadius.circular(18),
